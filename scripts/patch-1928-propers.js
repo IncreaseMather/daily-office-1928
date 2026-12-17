@@ -313,3 +313,88 @@ if (!ps.beforeAdvent1Sunday) {
   fs.writeFileSync(PS_PATH, JSON.stringify(renamed, null, 2), 'utf8');
   console.log('Renamed appointed psalms trinity25/26/27 → beforeAdvent3/2/1');
 }
+
+// ── 4. Corrections from the 1945 Table of Psalms and Lessons ────────────────
+// Checked page by page against the 1945 table (pp. x–xxix of the user's book).
+// Open-ended psalm portions use the 1928 Psalter's verse counts: Ps 22 has 32
+// verses, Ps 37 has 41, Ps 69 has 37 (one more than the KJV in each case).
+{
+  const PSALM_ENDS = { '22:23-31': '22:23-32', '37:26-40': '37:26-41', '69:30-36': '69:30-37' };
+  const PSALM_FIX = {
+    advent3Sunday:        { morning: ['22:23-32', '99'] },
+    circumcisionThursday: { evening: ['29', '98'] },          // Jan 5: Epiphany Eve
+    epiphanySaturday:     { morning: ['50'], evening: ['145'] }, // Jan 12
+    epiphany6Sunday:      { evening: ['9'] },
+    lent4Sunday:          { morning: ['147'], evening: ['116'] },
+    easter2Monday:        { evening: ['48'] },
+    easter5Wednesday:     { evening: ['99'] },
+    easter5Friday:        { morning: ['15', '108:1-5'] },
+    trinity5Thursday:     { evening: ['30', '31:1-6'] },
+    trinity7Tuesday:      { morning: ['77'] },
+    trinity9Thursday:     { evening: ['21:1-6', '24'] },
+    trinity12Thursday:    { morning: ['137:1-6', '138'] },
+    trinity18Saturday:    { evening: ['98'] },
+    trinity20Thursday:    { morning: ['141:1-4', '142'] },
+    sundayAfterChristmasSunday: { morning: ['145'], evening: ['68'] },
+  };
+  const LESSON_FIX = {
+    epiphany6Sunday:            { mp: { first: 'Isaiah 2:6-19' } },
+    septuagesimaSaturday:       { ep: { first: 'Amos 5:1-13' } },
+    sexagesimaWednesday:        { mp: { second: 'Mark 8:27-38; Mark 9:1' } },
+    quinquagesimaSaturday:      { mp: { first: 'Genesis 22:1-14, 19' } },
+    lent1Monday:                { mp: { second: '1 Corinthians 3:1-17' } },
+    sundayAfterAscensionSunday: { mp: { first: 'Isaiah 33:5, 17, 20-22' } },
+    trinity4Tuesday:            { ep: { second: 'Acts 16:6-15' } },
+    trinity5Sunday:             { mp: { first: 'Ecclesiastes 2:1-11, 18-23' } },
+    trinity7Saturday:           { ep: { second: 'Acts 25:13-27' } },
+    trinity8Wednesday:          { mp: { first: '1 Samuel 12:19-25' } },
+    trinity17Sunday:            { ep: { second: 'Luke 13:10-17' } },
+    trinity22Sunday:            { mp: { first: 'Sirach 27:30; Sirach 28:1-7' } },
+  };
+  // The First and Second Sundays after Christmas (1945 table, p. xii).
+  const NEW_SUNDAYS = {
+    sundayAfterChristmasSunday: {
+      mp: { first: 'Isaiah 9:2-7', second: 'Luke 2:1-20' },
+      ep: { first: 'Isaiah 63:7-16', second: '2 Peter 1:1-12' },
+    },
+    secondSundayAfterChristmasSunday: {
+      mp: { first: 'Micah 4:1-5; Micah 5:2-4', second: 'Luke 2:21-32' },
+      ep: { first: 'Proverbs 9:1-6, 10', second: '2 Corinthians 4:1-6' },
+    },
+  };
+  const SECOND_SUNDAY_PSALMS = { morning: ['65', '121'], evening: ['111', '112'] };
+  // Psalm-only leftovers that match no line of the table.
+  const JUNK = [
+    'sundayAfterChristmasMonday', 'sundayAfterChristmasTuesday',
+    'sundayAfterChristmasWednesday', 'circumcisionFriday', 'circumcisionSaturday',
+  ];
+
+  const psIn = JSON.parse(fs.readFileSync(PS_PATH, 'utf8'));
+  const psOut = {};
+  for (const [k, v] of Object.entries(psIn)) {
+    if (JUNK.includes(k) || k === 'secondSundayAfterChristmasSunday') continue;
+    const e = {
+      morning: v.morning.map(p => PSALM_ENDS[p] || p),
+      evening: v.evening.map(p => PSALM_ENDS[p] || p),
+    };
+    psOut[k] = Object.assign(e, PSALM_FIX[k] || {});
+    if (k === 'sundayAfterChristmasSunday') {
+      psOut.secondSundayAfterChristmasSunday = SECOND_SUNDAY_PSALMS;
+    }
+  }
+  fs.writeFileSync(PS_PATH, JSON.stringify(psOut, null, 2), 'utf8');
+
+  const lIn = JSON.parse(fs.readFileSync(LECT_PATH, 'utf8'));
+  const lOut = {};
+  for (const [k, v] of Object.entries(lIn)) {
+    if (k in NEW_SUNDAYS) continue;
+    const fix = LESSON_FIX[k] || {};
+    lOut[k] = {
+      mp: Object.assign({}, v.mp, fix.mp || {}),
+      ep: Object.assign({}, v.ep, fix.ep || {}),
+    };
+    if (k === 'christmasDayWednesday') Object.assign(lOut, NEW_SUNDAYS);
+  }
+  fs.writeFileSync(LECT_PATH, JSON.stringify(lOut, null, 2), 'utf8');
+  console.log('Applied 1945 table corrections');
+}

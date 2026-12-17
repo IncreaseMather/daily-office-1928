@@ -125,8 +125,11 @@ function getKey(date) {
   if (d === 39)  return 'ascensionDay';
 
   if (month === 12 && day === 24 && dow !== 0) return 'advent4Saturday'; // Christmas Eve row
+  if (month === 12 && day >= 29 && dow === 0) return 'sundayAfterChristmasSunday';
   if (month === 12 && day >= 25) return 'christmasDay' + DAY_NAMES[day - 25];
+  if (month === 1 && day >= 2 && day <= 5 && dow === 0) return 'secondSundayAfterChristmasSunday';
   if (month === 1 && day >= 1 && day <= 5) return 'circumcision' + DAY_NAMES[day - 1];
+  if (month === 1 && day >= 7 && day <= 12 && day - dow >= 7) return 'epiphany1' + DAY_NAMES[dow];
   if (month === 1 && day >= 6 && day <= 12) return 'epiphany' + DAY_NAMES[day - 6];
 
   const sundayDate = dow === 0 ? date : new Date(year, date.getMonth(), day - dow);
@@ -202,6 +205,9 @@ console.log('\n══════════ CHRISTMAS ════════
 // Dec 25 → ordinal 0 = "Sunday", Dec 27 → ordinal 2 = "Tuesday"
 check('Christmas Day (Dec 25, 2025)',          new Date(2025,11,25), 'christmasDaySunday');
 check('St John Evangelist (Dec 27, 2025)',     new Date(2025,11,27), 'christmasDayTuesday');
+check('1st Sunday after Christmas (Sun Dec 30, 2029)', new Date(2029,11,30), 'sundayAfterChristmasSunday');
+check('2nd Sunday after Christmas (Sun Jan 2, 2028)', new Date(2028,0,2), 'secondSundayAfterChristmasSunday');
+check('Epiphany 1 week on a dated day (Wed Jan 12, 2028)', new Date(2028,0,12), 'epiphany1Wednesday');
 // Jan 1 → circumcision ordinal 0 = "Sunday"
 check('Circumcision / New Year (Jan 1, 2026)', new Date(2026,0,1),  'circumcisionSunday');
 

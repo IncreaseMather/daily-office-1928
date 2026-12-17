@@ -12,7 +12,7 @@
  *
  * Values: { morning: [...psalm strings], evening: [...psalm strings] }
  * Psalm sections: "119a" = 119:1-16, "119b" = 119:17-32, etc.
- * Psalm portions: "18a" = 18:1-20, "22a" = 22:23-31, etc.
+ * Psalm portions: "18a" = 18:1-20, "22a" = 22:23-32, etc.
  *
  * NOTE: This table shows the PRIMARY psalm appointment for each service.
  * On Sundays the 1928 BCP table includes secondary ("Second Service")
@@ -42,7 +42,7 @@ const psalmLectionary1928 = {
   "advent2Saturday":  { morning: ["80"],           evening: ["65"] },
 
   // Advent 3 — from PDF (1945Tables.pdf). Ember Days: Wed, Fri, Sat.
-  "advent3Sunday":    { morning: ["22:23-31", "99"],  evening: ["132", "134"] },
+  "advent3Sunday":    { morning: ["22:23-32", "99"],  evening: ["132", "134"] },
   "advent3Monday":    { morning: ["84"],               evening: ["75", "76"] },
   "advent3Tuesday":   { morning: ["90"],               evening: ["91"] },
   "advent3Wednesday": { morning: ["1", "15"],          evening: ["92"] },
@@ -84,7 +84,7 @@ const psalmLectionary1928 = {
   // NOTE: Circumcision is a fixed day, not a week. The days that
   // follow vary by year. The table below reflects the 1945 pattern
   // for Jan 2-5 (pre-Epiphany days).
-  "circumcisionMonday":    { morning: ["37:26-40"],    evening: ["2", "110"] },
+  "circumcisionMonday":    { morning: ["37:26-41"],    evening: ["2", "110"] },
   "circumcisionTuesday":   { morning: ["66"],          evening: ["34"] },
   "circumcisionWednesday": { morning: ["92"],          evening: ["91"] },
   "circumcisionThursday":  { morning: ["144"],         evening: [] },
@@ -97,7 +97,7 @@ const psalmLectionary1928 = {
   // Jan 8
   "epiphanyTuesday":       { morning: ["65"],          evening: ["93", "96"] },
   // Jan 9
-  "epiphanyWednesday":     { morning: ["22:23-31", "24"], evening: ["48", "117"] },
+  "epiphanyWednesday":     { morning: ["22:23-32", "24"], evening: ["48", "117"] },
   // Jan 10
   "epiphanyThursday":      { morning: ["67", "87"],    evening: ["138", "146"] },
   // Jan 11
@@ -136,10 +136,10 @@ const psalmLectionary1928 = {
   "epiphany4Tuesday":   { morning: ["61", "62"],      evening: ["71"] },
   "epiphany4Wednesday": { morning: ["63", "64"],      evening: ["72"] },
   "epiphany4Thursday":  { morning: ["68:1-19"],       evening: ["73"] },
-  "epiphany4Friday":    { morning: ["69:1-22", "69:30-36"], evening: ["75", "76"] },
+  "epiphany4Friday":    { morning: ["69:1-22", "69:30-37"], evening: ["75", "76"] },
   "epiphany4Saturday":  { morning: ["77"],            evening: ["19", "67"] },
 
-  "epiphany5Sunday":    { morning: ["15", "85"],      evening: ["21", "22:23-31"] },
+  "epiphany5Sunday":    { morning: ["15", "85"],      evening: ["21", "22:23-32"] },
   "epiphany5Monday":    { morning: ["79"],            evening: ["81"] },
   "epiphany5Tuesday":   { morning: ["82", "101"],     evening: ["90"] },
   "epiphany5Wednesday": { morning: ["86"],            evening: ["91"] },
@@ -192,7 +192,7 @@ const psalmLectionary1928 = {
   "lent1Monday":    { morning: ["36"],             evening: ["42", "43"] },
   "lent1Tuesday":   { morning: ["37:1-24"],        evening: ["46", "47"] },
   "lent1Wednesday": { morning: ["26"],             evening: ["4", "16"] },
-  "lent1Thursday":  { morning: ["37:26-40"],       evening: ["49"] },
+  "lent1Thursday":  { morning: ["37:26-41"],       evening: ["49"] },
   "lent1Friday":    { morning: ["95", "84"],       evening: ["77"] },
   "lent1Saturday":  { morning: ["101"],            evening: ["19", "23"] },
 
@@ -255,7 +255,7 @@ const psalmLectionary1928 = {
   "easter1Sunday":    { morning: ["66"],            evening: ["33"] },
   "easter1Monday":    { morning: ["1", "3"],        evening: ["4", "11"] },
   "easter1Tuesday":   { morning: ["5"],             evening: ["15", "24"] },
-  "easter1Wednesday": { morning: ["22:23-31"],      evening: ["25"] },
+  "easter1Wednesday": { morning: ["22:23-32"],      evening: ["25"] },
   "easter1Thursday":  { morning: ["28"],            evening: ["29", "46"] },
   "easter1Friday":    { morning: ["40:1-16"],       evening: ["39"] },
   "easter1Saturday":  { morning: ["42", "43"],      evening: ["93", "111"] },
@@ -329,7 +329,7 @@ const psalmLectionary1928 = {
   "trinity1Monday":    { morning: ["28"],             evening: ["31"] },
   "trinity1Tuesday":   { morning: ["32"],             evening: ["33"] },
   "trinity1Wednesday": { morning: ["37:1-24"],        evening: ["34"] },
-  "trinity1Thursday":  { morning: ["37:26-40"],       evening: ["39"] },
+  "trinity1Thursday":  { morning: ["37:26-41"],       evening: ["39"] },
   "trinity1Friday":    { morning: ["40:1-16"],        evening: ["41", "54"] },
   "trinity1Saturday":  { morning: ["44"],             evening: ["46", "47"] },
 
@@ -370,7 +370,7 @@ const psalmLectionary1928 = {
   "trinity6Tuesday":   { morning: ["45"],             evening: ["49"] },
   "trinity6Wednesday": { morning: ["56"],             evening: ["62", "63"] },
   "trinity6Thursday":  { morning: ["65"],             evening: ["66"] },
-  "trinity6Friday":    { morning: ["69:1-22", "69:30-36"], evening: ["71"] },
+  "trinity6Friday":    { morning: ["69:1-22", "69:30-37"], evening: ["71"] },
   "trinity6Saturday":  { morning: ["72"],             evening: ["15", "46"] },
 
   "trinity7Sunday":    { morning: ["18:1-20"],        evening: ["50"] },
@@ -399,7 +399,7 @@ const psalmLectionary1928 = {
 
   "trinity10Sunday":    { morning: ["145"],           evening: ["15", "46"] },
   "trinity10Monday":    { morning: ["40:1-16"],       evening: ["37:1-24"] },
-  "trinity10Tuesday":   { morning: ["41"],            evening: ["37:26-40"] },
+  "trinity10Tuesday":   { morning: ["41"],            evening: ["37:26-41"] },
   "trinity10Wednesday": { morning: ["44"],            evening: ["39"] },
   "trinity10Thursday":  { morning: ["49"],            evening: ["50"] },
   "trinity10Friday":    { morning: ["51"],            evening: ["54", "57"] },
@@ -459,7 +459,7 @@ const psalmLectionary1928 = {
   "trinity17Wednesday": { morning: ["21:1-6", "28"],  evening: ["29", "30"] },
   "trinity17Thursday":  { morning: ["27"],            evening: ["31"] },
   "trinity17Friday":    { morning: ["37:1-24"],       evening: ["22"] },
-  "trinity17Saturday":  { morning: ["37:26-40"],      evening: ["145"] },
+  "trinity17Saturday":  { morning: ["37:26-41"],      evening: ["145"] },
 
   "trinity18Sunday":    { morning: ["48", "112"],     evening: ["147"] },
   "trinity18Monday":    { morning: ["41"],            evening: ["33"] },
@@ -498,7 +498,7 @@ const psalmLectionary1928 = {
   "trinity22Tuesday":   { morning: ["25"],            evening: ["29", "36:5-12"] },
   "trinity22Wednesday": { morning: ["28"],            evening: ["34"] },
   "trinity22Thursday":  { morning: ["30"],            evening: ["37:1-24"] },
-  "trinity22Friday":    { morning: ["40:1-16"],       evening: ["37:26-40"] },
+  "trinity22Friday":    { morning: ["40:1-16"],       evening: ["37:26-41"] },
   "trinity22Saturday":  { morning: ["31"],            evening: ["27"] },
 
   "trinity23Sunday":    { morning: ["33"],            evening: ["19", "67"] },
@@ -523,7 +523,7 @@ const psalmLectionary1928 = {
   // ============================================================
 
   // 3rd Sunday Before Advent
-  "beforeAdvent3Sunday":    { morning: ["15", "85"],      evening: ["21", "22:23-31"] },
+  "beforeAdvent3Sunday":    { morning: ["15", "85"],      evening: ["21", "22:23-32"] },
   "beforeAdvent3Monday":    { morning: ["81"],            evening: ["90"] },
   "beforeAdvent3Tuesday":   { morning: ["82", "101"],     evening: ["91"] },
   "beforeAdvent3Wednesday": { morning: ["86"],            evening: ["92"] },

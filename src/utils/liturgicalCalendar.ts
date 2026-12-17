@@ -637,6 +637,7 @@ const COLLECT_RUBRICS = {
   lent:      'The Collect for Ash Wednesday, which is to be said every day in Lent, after the Collect appointed for the day, until Palm Sunday.',
   palm:      'The Collect for the Sunday next before Easter, which is to be said every day, after the Collect appointed for the day, until Good Friday.',
   ascension: 'The Collect for Ascension Day, which is to be said daily throughout the Octave.',
+  allSaints: "The Collect for All Saints' Day, which is to be said daily throughout the Octave.",
 } as const;
 
 /** Collects whose text is the same, so only one of them is said. */
@@ -746,8 +747,8 @@ function _dayCollectKeys(date: Date): ProperCollectKey[] {
  *  - Thanksgiving Day → its own collect.
  *  - Otherwise → the Collect of the Day.
  * Then, as the rubrics direct: the Ember and Rogation collects; the Advent 1
- * collect throughout Advent; the Christmas, Epiphany and Ascension collects
- * throughout their octaves; the Ash Wednesday collect in Lent until Palm
+ * collect throughout Advent; the Christmas, Epiphany, Ascension and All Saints'
+ * collects throughout their octaves; the Ash Wednesday collect in Lent until Palm
  * Sunday; and the Palm Sunday collect until Good Friday.
  */
 export function getCollectsOfTheDay(date: Date): CollectEntry[] {
@@ -782,6 +783,7 @@ export function getCollectsOfTheDay(date: Date): CollectEntry[] {
   if (month === 1 && day >= 7 && day <= 13) add('epiphany', COLLECT_RUBRICS.epiphany);
   if (dfe >= 40 && dfe <= 46) add('ascensionDay', COLLECT_RUBRICS.ascension);
   if (dfe >= -45 && dfe <= -8) add('ashWednesday', COLLECT_RUBRICS.lent);
+  if (month === 11 && day >= 2 && day <= 8) add('allSaints', COLLECT_RUBRICS.allSaints);
 
   return list;
 }
@@ -909,16 +911,27 @@ export function getAppointedPsalmsKey(date: Date): string {
   // Treat Dec 25 as ordinal position 0 ("Sunday"), Dec 26 as 1 ("Monday"), …
   // This matches the 1928 BCP table's fixed octave appointments regardless of
   // what actual day of the week Dec 25 falls on.
+  // A Sunday on Dec 29–31 is the First Sunday after Christmas, which has its
+  // own line in the table (Dec 26–28 are holy days, whose propers prevail).
+  if (month === 12 && day >= 29 && dow === 0) return 'sundayAfterChristmasSunday';
   if (month === 12 && day >= 25) {
     return 'christmasDay' + _DAY_NAMES[day - 25]; // 0-indexed → Sun … Sat
   }
 
   // ── 5. Circumcision ordinal period (Jan 1–5) ─────────────────────────────
+  // A Sunday on Jan 2–5 is the Second Sunday after Christmas.
+  if (month === 1 && day >= 2 && day <= 5 && dow === 0) return 'secondSundayAfterChristmasSunday';
   if (month === 1 && day >= 1 && day <= 5) {
     return 'circumcision' + _DAY_NAMES[day - 1]; // Jan 1=Sun … Jan 5=Thu
   }
 
   // ── 6. Epiphany octave ordinal period (Jan 6–12) ─────────────────────────
+  // "The Psalms and Lessons for the dated days after the Epiphany are to be
+  // used only until the following Sunday": from a Sunday on Jan 7–12 onward,
+  // the week of the First Sunday after the Epiphany is read.
+  if (month === 1 && day >= 7 && day <= 12 && day - dow >= 7) {
+    return 'epiphany1' + _DAY_NAMES[dow];
+  }
   if (month === 1 && day >= 6 && day <= 12) {
     return 'epiphany' + _DAY_NAMES[day - 6]; // Jan 6=Sun … Jan 12=Sat
   }

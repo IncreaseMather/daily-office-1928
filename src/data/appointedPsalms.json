@@ -124,7 +124,7 @@
   },
   "advent3Sunday": {
     "morning": [
-      "22:23-31",
+      "22:23-32",
       "99"
     ],
     "evening": [
@@ -284,35 +284,17 @@
       "145"
     ],
     "evening": [
-      "68",
-      "27"
+      "68"
     ]
   },
-  "sundayAfterChristmasMonday": {
+  "secondSundayAfterChristmasSunday": {
     "morning": [
-      "27"
-    ],
-    "evening": [
-      "20",
-      "21:1-6"
-    ]
-  },
-  "sundayAfterChristmasTuesday": {
-    "morning": [
-      "33"
+      "65",
+      "121"
     ],
     "evening": [
       "111",
       "112"
-    ]
-  },
-  "sundayAfterChristmasWednesday": {
-    "morning": [
-      "147"
-    ],
-    "evening": [
-      "90",
-      "150"
     ]
   },
   "circumcisionSunday": {
@@ -325,7 +307,7 @@
   },
   "circumcisionMonday": {
     "morning": [
-      "37:26-40"
+      "37:26-41"
     ],
     "evening": [
       "2",
@@ -349,12 +331,6 @@
     ]
   },
   "circumcisionThursday": {
-    "morning": [
-      "144"
-    ],
-    "evening": []
-  },
-  "circumcisionFriday": {
     "morning": [
       "144"
     ],
@@ -392,7 +368,7 @@
   },
   "epiphanyWednesday": {
     "morning": [
-      "22:23-31",
+      "22:23-32",
       "24"
     ],
     "evening": [
@@ -670,7 +646,7 @@
     ],
     "evening": [
       "21",
-      "22:23-31"
+      "22:23-32"
     ]
   },
   "epiphany5Monday": {
@@ -729,9 +705,7 @@
       "138"
     ],
     "evening": [
-      "9",
-      "76",
-      "96"
+      "9"
     ]
   },
   "epiphany6Monday": {
@@ -1001,7 +975,7 @@
   },
   "lent1Thursday": {
     "morning": [
-      "37:26-40"
+      "37:26-41"
     ],
     "evening": [
       "49"
@@ -1148,13 +1122,10 @@
   },
   "lent4Sunday": {
     "morning": [
-      "147",
-      "18:1-20"
+      "147"
     ],
     "evening": [
-      "116",
-      "46",
-      "122"
+      "116"
     ]
   },
   "lent4Monday": {
@@ -1433,7 +1404,7 @@
   },
   "easter1Wednesday": {
     "morning": [
-      "22:23-31"
+      "22:23-32"
     ],
     "evening": [
       "25"
@@ -1480,7 +1451,6 @@
       "49"
     ],
     "evening": [
-      "47",
       "48"
     ]
   },
@@ -1681,7 +1651,6 @@
       "144"
     ],
     "evening": [
-      "93",
       "99"
     ]
   },
@@ -1696,7 +1665,8 @@
   },
   "easter5Friday": {
     "morning": [
-      "15"
+      "15",
+      "108:1-5"
     ],
     "evening": [
       "20",
@@ -1931,7 +1901,7 @@
   },
   "trinity1Thursday": {
     "morning": [
-      "37:26-40"
+      "37:26-41"
     ],
     "evening": [
       "39"
@@ -2181,7 +2151,8 @@
       "25"
     ],
     "evening": [
-      "30"
+      "30",
+      "31:1-6"
     ]
   },
   "trinity5Friday": {
@@ -2248,7 +2219,7 @@
   "trinity6Friday": {
     "morning": [
       "69:1-22",
-      "69:30-36"
+      "69:30-37"
     ],
     "evening": [
       "71"
@@ -2282,7 +2253,7 @@
   },
   "trinity7Tuesday": {
     "morning": [
-      "7"
+      "77"
     ],
     "evening": [
       "74"
@@ -2423,7 +2394,8 @@
       "10"
     ],
     "evening": [
-      "21:1-6"
+      "21:1-6",
+      "24"
     ]
   },
   "trinity9Friday": {
@@ -2464,7 +2436,7 @@
       "41"
     ],
     "evening": [
-      "37:26-40"
+      "37:26-41"
     ]
   },
   "trinity10Wednesday": {
@@ -2600,7 +2572,8 @@
   },
   "trinity12Thursday": {
     "morning": [
-      "137:1-6"
+      "137:1-6",
+      "138"
     ],
     "evening": [
       "144"
@@ -2921,7 +2894,7 @@
   },
   "trinity17Saturday": {
     "morning": [
-      "37:26-40"
+      "37:26-41"
     ],
     "evening": [
       "145"
@@ -2983,7 +2956,6 @@
       "71"
     ],
     "evening": [
-      "93",
       "98"
     ]
   },
@@ -3088,7 +3060,7 @@
   },
   "trinity20Thursday": {
     "morning": [
-      "141",
+      "141:1-4",
       "142"
     ],
     "evening": [
@@ -3225,7 +3197,7 @@
       "40:1-16"
     ],
     "evening": [
-      "37:26-40"
+      "37:26-41"
     ]
   },
   "trinity22Saturday": {
@@ -3366,7 +3338,7 @@
     ],
     "evening": [
       "21",
-      "22:23-31"
+      "22:23-32"
     ]
   },
   "beforeAdvent3Monday": {
@@ -3587,21 +3559,10 @@
   },
   "epiphanySaturday": {
     "morning": [
-      "92"
+      "50"
     ],
     "evening": [
-      "29",
-      "98"
-    ]
-  },
-  "circumcisionSaturday": {
-    "morning": [
-      "148",
-      "150"
-    ],
-    "evening": [
-      "85",
-      "134"
+      "145"
     ]
   }
 }

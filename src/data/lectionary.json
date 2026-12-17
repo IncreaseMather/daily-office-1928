@@ -319,6 +319,26 @@
       "second": "Mark 10:13-16, 23-31"
     }
   },
+  "sundayAfterChristmasSunday": {
+    "mp": {
+      "first": "Isaiah 9:2-7",
+      "second": "Luke 2:1-20"
+    },
+    "ep": {
+      "first": "Isaiah 63:7-16",
+      "second": "2 Peter 1:1-12"
+    }
+  },
+  "secondSundayAfterChristmasSunday": {
+    "mp": {
+      "first": "Micah 4:1-5; Micah 5:2-4",
+      "second": "Luke 2:21-32"
+    },
+    "ep": {
+      "first": "Proverbs 9:1-6, 10",
+      "second": "2 Corinthians 4:1-6"
+    }
+  },
   "christmasDayThursday": {
     "mp": {
       "first": "Isaiah 56:1-8",
@@ -821,7 +841,7 @@
   },
   "epiphany6Sunday": {
     "mp": {
-      "first": "Isaiah 66:1-2, 10, 12-16, 18-23",
+      "first": "Isaiah 2:6-19",
       "second": "Matthew 25:14-29"
     },
     "ep": {
@@ -955,7 +975,7 @@
       "second": "Mark 7:14-23"
     },
     "ep": {
-      "first": "Amos 5:1-11",
+      "first": "Amos 5:1-13",
       "second": "Galatians 3:10-18"
     }
   },
@@ -992,7 +1012,7 @@
   "sexagesimaWednesday": {
     "mp": {
       "first": "Genesis 9:8-17",
-      "second": "Mark 8:27-37; Mark 9:1-1"
+      "second": "Mark 8:27-38; Mark 9:1"
     },
     "ep": {
       "first": "Amos 8:4-12",
@@ -1091,7 +1111,7 @@
   },
   "quinquagesimaSaturday": {
     "mp": {
-      "first": "Genesis 22:1-14",
+      "first": "Genesis 22:1-14, 19",
       "second": "1 Corinthians 2"
     },
     "ep": {
@@ -1112,7 +1132,7 @@
   "lent1Monday": {
     "mp": {
       "first": "Genesis 24:1-27",
-      "second": "1 Corinthians 3:1-7"
+      "second": "1 Corinthians 3:1-17"
     },
     "ep": {
       "first": "Jeremiah 3:19-25",
@@ -1941,7 +1961,7 @@
   },
   "sundayAfterAscensionSunday": {
     "mp": {
-      "first": "Isaiah 33:5-6, 17, 20-22",
+      "first": "Isaiah 33:5, 17, 20-22",
       "second": "John 17"
     },
     "ep": {
@@ -2386,7 +2406,7 @@
     },
     "ep": {
       "first": "1 Maccabees 1:54-64",
-      "second": "Acts 16:6-16"
+      "second": "Acts 16:6-15"
     }
   },
   "trinity4Wednesday": {
@@ -2431,7 +2451,7 @@
   },
   "trinity5Sunday": {
     "mp": {
-      "first": "Sirach 2:1-11",
+      "first": "Ecclesiastes 2:1-11, 18-23",
       "second": "Matthew 19:16-30"
     },
     "ep": {
@@ -2636,7 +2656,7 @@
     },
     "ep": {
       "first": "Daniel 5:17-30",
-      "second": "Acts 25:1-27"
+      "second": "Acts 25:13-27"
     }
   },
   "trinity8Sunday": {
@@ -2671,7 +2691,7 @@
   },
   "trinity8Wednesday": {
     "mp": {
-      "first": "1 Samuel 12:19-24",
+      "first": "1 Samuel 12:19-25",
       "second": "Luke 16:1-18"
     },
     "ep": {
@@ -3276,7 +3296,7 @@
     },
     "ep": {
       "first": "Malachi 2:1-10",
-      "second": "Luke 3:10-17"
+      "second": "Luke 13:10-17"
     }
   },
   "trinity17Monday": {
@@ -3621,7 +3641,7 @@
   },
   "trinity22Sunday": {
     "mp": {
-      "first": "Sirach 28:1-7",
+      "first": "Sirach 27:30; Sirach 28:1-7",
       "second": "Matthew 18:7-20"
     },
     "ep": {

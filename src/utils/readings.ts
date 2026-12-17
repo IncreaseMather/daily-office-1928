@@ -46,8 +46,8 @@ function conditionHolds(when: AlternativeCondition, date: Date): boolean {
     case 'afterSeptuagesima': return dfe >= -63;              // Septuagesima onward
     case 'afterEaster':       return dfe >= 1;
     case 'trinity1Week':      return dfe >= 63 && dfe <= 69;  // week of Trinity I
-    case 'beforeTrinity3':    return dfe < 70;
-    case 'afterTrinity3':     return dfe >= 70;
+    case 'beforeTrinity3':    return dfe < 77;               // before Trinity III (Easter + 77)
+    case 'afterTrinity3':     return dfe >= 77;
     case 'trinitySundayWeek': return dfe >= 56 && dfe <= 62;  // the week after Trinity Sunday
   }
 }
@@ -79,6 +79,9 @@ function holyDayWithLessons(date: Date): { key: ProperCollectKey; propers: HolyD
   return { key: holy.key, propers };
 }
 
+/** Holy days with Proper Psalms "on the following days, and their eves" (1945 table rubric). */
+const EVE_PROPER_PSALMS = new Set<string>(['purification', 'annunciation', 'transfiguration', 'allSaints']);
+
 function feastName(date: Date): string {
   return (getFeastDay(date)?.name ?? '').replace(/ \(transferred\)$/, '');
 }
@@ -101,6 +104,25 @@ export function getAppointedReadings(date: Date, office: Office): AppointedReadi
     second: lessons?.second ?? null,
     properNote: null,
   };
+  const month = date.getMonth() + 1;
+  const day = date.getDate();
+
+  // "On January 13, read Isa. 60:10" (footnote to the First Sunday after the Epiphany).
+  if (office === 'morning' && key === 'epiphany1Sunday' && month === 1 && day === 13) {
+    regular.first = 'Isaiah 60:10-22';
+  }
+
+  // Christmas Eve and Epiphany Eve falling on a Sunday: "On the following days,
+  // and their eves, … the Proper Psalms appointed in the Tables shall be used."
+  // The Sunday's lessons are kept. (On a weekday the eve's whole row is read.)
+  if (office === 'evening' && date.getDay() === 0) {
+    const eveKey = month === 12 && day === 24 ? 'advent4Saturday'
+      : month === 1 && day === 5 ? 'circumcisionThursday' : null;
+    if (eveKey) {
+      regular.psalms = (appointedPsalmsData as any)[eveKey].evening;
+      regular.properNote = `The Proper Psalms for ${month === 12 ? 'Christmas Eve' : 'the Eve of the Epiphany'}.`;
+    }
+  }
 
   const today = holyDayWithLessons(date);
   if (today) {
@@ -119,6 +141,15 @@ export function getAppointedReadings(date: Date, office: Office): AppointedReadi
       if (p) {
         return { ...p, properNote: `The Psalms and Lessons for the Eve of ${feastName(tomorrowDate)}.` };
       }
+    }
+    // The eves of these holy days keep their Proper Psalms even on a Sunday or
+    // other privileged day, when the day's own lessons are read.
+    if (tomorrow?.propers.eve && !today && !todayIsFree && EVE_PROPER_PSALMS.has(tomorrow.key)) {
+      return {
+        ...regular,
+        psalms: tomorrow.propers.eve.psalms,
+        properNote: `The Proper Psalms for the Eve of ${feastName(tomorrowDate)}.`,
+      };
     }
   }
 
