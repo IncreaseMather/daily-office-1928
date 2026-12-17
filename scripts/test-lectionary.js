@@ -93,9 +93,16 @@ function getSundayKey(sunday) {
   }
 
   if (d >= 63) {
-    const n = Math.round((d - 56) / 7);
-    if (n >= 1 && n <= 25) return `trinity${n}`;
-    return 'trinity25';
+    // Trinity 1–24 have their own lessons; the last Sunday always takes the
+    // "Sunday next before Advent", and in long years the one or two before it
+    // take the 2nd and 3rd Sundays before Advent.
+    const k = Math.round((d - 56) / 7);
+    const trinity = new Date(sunday.getTime() - (d - 56) * 86400000);
+    const total = Math.round((getAdventStart(year).getTime() - trinity.getTime()) / MS_WEEK) - 1;
+    if (k >= total) return 'beforeAdvent1';
+    if (total === 27 && k === 25) return 'beforeAdvent3';
+    if (total >= 26 && k === total - 1) return 'beforeAdvent2';
+    return `trinity${Math.min(k, 24)}`;
   }
 
   return null;
@@ -117,6 +124,7 @@ function getKey(date) {
   if (d === -46) return 'ashWednesday';
   if (d === 39)  return 'ascensionDay';
 
+  if (month === 12 && day === 24 && dow !== 0) return 'advent4Saturday'; // Christmas Eve row
   if (month === 12 && day >= 25) return 'christmasDay' + DAY_NAMES[day - 25];
   if (month === 1 && day >= 1 && day <= 5) return 'circumcision' + DAY_NAMES[day - 1];
   if (month === 1 && day >= 6 && day <= 12) return 'epiphany' + DAY_NAMES[day - 6];
@@ -186,6 +194,8 @@ console.log('\n══════════ ADVENT ═════════
 check('Advent 1 Sunday (Nov 30, 2025)',       new Date(2025,10,30), 'advent1Sunday');
 check('Advent 2 Wednesday (Dec 10, 2025)',    new Date(2025,11,10), 'advent2Wednesday');
 check('Advent 4 Saturday (Dec 24, 2022)',     new Date(2022,11,24), 'advent4Saturday');
+check('Christmas Eve on a Thursday (Dec 24, 2026)', new Date(2026,11,24), 'advent4Saturday', 'Baruch 4:36-37; Baruch 5:1-9', 'Zechariah 2:10-13');
+check('Christmas Eve on Advent 4 Sunday (Dec 24, 2028)', new Date(2028,11,24), 'advent4Sunday');
 // In 2022: Nov 27 = Advent 1, Dec 18 = Advent 4 Sunday, Dec 24 = Advent 4 Saturday
 
 console.log('\n══════════ CHRISTMAS ══════════');
@@ -243,8 +253,10 @@ check('Trinity 1 Sunday (Jun 7, 2026)',        new Date(2026,5,7),  'trinity1Sun
 check('Trinity 8 Tuesday (Jul 28, 2026)',      new Date(2026,6,28), 'trinity8Tuesday');
 // Trinity 15 Sunday = June 7+98 = Sept 13. Friday = Sept 18.
 check('Trinity 15 Friday (Sep 18, 2026)',      new Date(2026,8,18), 'trinity15Friday');
-// Trinity 25 Sunday = June 7+168 = Nov 22.
-check('Trinity 25 Sunday (Nov 22, 2026)',      new Date(2026,10,22),'trinity25Sunday');
+// Nov 22, 2026 = Trinity 25, the last Sunday before Advent: Sunday next before Advent.
+check('Sunday next before Advent (Nov 22, 2026)', new Date(2026,10,22),'beforeAdvent1Sunday');
+// Nov 15, 2026 = Trinity 24, which has its own lessons.
+check('Trinity 24 Sunday (Nov 15, 2026)',      new Date(2026,10,15),'trinity24Sunday');
 
 console.log('\n══════════ PRINCIPAL FEASTS (fixed dates) ══════════');
 // St Peter = June 29, 2026. Trinity 4 Sunday = June 28. Monday = June 29.

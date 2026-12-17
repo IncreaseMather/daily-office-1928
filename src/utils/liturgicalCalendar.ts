@@ -362,7 +362,7 @@ export type ProperCollectKey =
   // Advent
   | 'advent1' | 'advent2' | 'advent3' | 'advent4'
   // Christmas
-  | 'christmasDay' | 'christmasEve' | 'sundayAfterChristmas' | 'secondSundayAfterChristmas'
+  | 'christmasDay' | 'sundayAfterChristmas' | 'secondSundayAfterChristmas'
   | 'circumcision'
   // Epiphany
   | 'epiphany' | 'epiphany1' | 'epiphany2' | 'epiphany3' | 'epiphany4' | 'epiphany5' | 'epiphany6'
@@ -417,7 +417,6 @@ const FIXED_FEAST_COLLECT_KEYS: Record<string, ProperCollectKey> = {
   '11-1':  'allSaints',
   '11-30': 'stAndrew',
   '12-21': 'stThomas',
-  '12-24': 'christmasEve',
   '12-25': 'christmasDay',
   '12-26': 'stStephen',
   '12-27': 'stJohnEvangelist',
@@ -580,7 +579,7 @@ function getTransferredHolyDays(year: number): Map<string, TransferredHolyDay> {
   const cached = _transferCache.get(year);
   if (cached) return cached;
   const result = new Map<string, TransferredHolyDay>();
-  const isHolyDay = (md: string) => md !== '12-24' && md in FIXED_FEAST_COLLECT_KEYS;
+  const isHolyDay = (md: string) => md in FIXED_FEAST_COLLECT_KEYS;
   const displaced = Object.entries(FIXED_FEAST_COLLECT_KEYS)
     .filter(([md]) => isHolyDay(md))
     .map(([md, key]) => {
@@ -837,6 +836,7 @@ const FIXED_FEASTS: Record<string, FeastDay> = {
   '11-1':  { name: "All Saints' Day",                              type: 'principalFeast' },
   '11-30': { name: 'Saint Andrew the Apostle',                     type: 'holyDay' },
   '12-21': { name: 'Saint Thomas the Apostle',                     type: 'holyDay' },
+  // Named for display only: the 1928 BCP appoints no proper collect or lessons for it.
   '12-24': { name: 'Christmas Eve',                                type: 'holyDay' },
   '12-25': { name: 'The Nativity of our Lord Jesus Christ',        type: 'principalFeast' },
   '12-26': { name: 'Saint Stephen, Deacon and Martyr',             type: 'holyDay' },
@@ -898,6 +898,12 @@ export function getAppointedPsalmsKey(date: Date): string {
 
   // ── 3. Ascension Day (Thursday) ──────────────────────────────────────────
   if (dfe === 39) return 'ascensionDay';
+
+  // ── 3a. Christmas Eve ────────────────────────────────────────────────────
+  // The 1928 table's "Christmas Eve" row (stored as advent4Saturday) serves
+  // Dec 24 on any weekday; when Dec 24 is the 4th Sunday in Advent, the
+  // Sunday's own psalms and lessons are read.
+  if (month === 12 && day === 24 && dow !== 0) return 'advent4Saturday';
 
   // ── 4. Christmas ordinal period (Dec 25–31) ──────────────────────────────
   // Treat Dec 25 as ordinal position 0 ("Sunday"), Dec 26 as 1 ("Monday"), …
@@ -988,6 +994,8 @@ export function getFeastDay(date: Date): FeastDay | null {
     const feast = FIXED_FEASTS[holy.monthDay];
     if (feast) return holy.transferred ? { ...feast, name: `${feast.name} (transferred)` } : feast;
   }
+  // Christmas Eve is named, but has no proper collect or lessons of its own.
+  if (_monthDay(date) === '12-24') return FIXED_FEASTS['12-24'];
 
   switch (dfe) {
     case -39: return { name: 'Ember Wednesday in Lent',          type: 'holyDay' };
