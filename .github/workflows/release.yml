@@ -1,0 +1,40 @@
+# Builds the app on Expo's servers (EAS Build) and submits it to the
+# App Store and Google Play. Start it from GitHub: Actions → Release → Run workflow.
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      platform:
+        description: Which store builds to make
+        type: choice
+        options: [all, ios, android]
+        default: all
+      submit:
+        description: Submit to the stores when the build finishes
+        type: boolean
+        default: true
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: expo/expo-github-action@v8
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+
+      - name: Start the build on EAS
+        run: >
+          eas build
+          --platform ${{ inputs.platform }}
+          --profile production
+          --non-interactive
+          --no-wait
+          ${{ inputs.submit && '--auto-submit' || '' }}
