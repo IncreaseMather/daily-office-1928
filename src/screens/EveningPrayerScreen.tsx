@@ -180,6 +180,8 @@ export function EveningPrayerScreen() {
   const { selectedDate: today, isViewingToday, setSelectedDate, resetToToday } = useSelectedDate();
   const [calOpen, setCalOpen] = useState(false);
   const season = getLiturgicalSeason(today);
+  // The Gloria in excelsis is customarily not said in the penitential seasons.
+  const penitentialSeason = season === 'Advent' || season === 'Pre-Lent' || season === 'Lent';
   const feastDay = getFeastDay(today);
   const sundayName = getSundayDisplayName(today);
   const insets = useSafeAreaInsets();
@@ -412,9 +414,15 @@ export function EveningPrayerScreen() {
               <View style={s.psalmClose}>
                 <SectionHeading text="Gloria Patri" />
                 <Text style={s.gloriaText}>{GLORIA_PATRI}</Text>
-                <OrDivider />
-                <SectionHeading text="Gloria in Excelsis" />
-                <Text style={s.gloriaText}>{withSignOfTheCross(GLORIA_IN_EXCELSIS_EP, 'in the glory of God the Father')}</Text>
+                {penitentialSeason ? (
+                  <RubricText noMark text="By custom the Gloria in excelsis is not said in Advent, Pre-Lent, and Lent." />
+                ) : (
+                  <>
+                    <OrDivider />
+                    <SectionHeading text="Gloria in Excelsis" />
+                    <Text style={s.gloriaText}>{withSignOfTheCross(GLORIA_IN_EXCELSIS_EP, 'in the glory of God the Father')}</Text>
+                  </>
+                )}
               </View>
             )}
           </Section>
