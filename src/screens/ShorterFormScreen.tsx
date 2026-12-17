@@ -6,7 +6,7 @@ import { useSettings, useTheme } from '../context/SettingsContext';
 import { formatLiturgicalDate, formatShortDate } from '../utils/dateHelpers';
 import { useSelectedDate } from '../context/SelectedDateContext';
 import { CalendarPicker } from '../components/CalendarPicker';
-import { getLiturgicalSeason, showGloriaPatri, getSeasonDisplayLabel, getCollectsOfTheDay, getFeastDay, getAppointedPsalmsKey, getSundayDisplayName } from '../utils/liturgicalCalendar';
+import { getLiturgicalSeason, getSeasonDisplayLabel, getCollectsOfTheDay, getFeastDay, getAppointedPsalmsKey, getSundayDisplayName } from '../utils/liturgicalCalendar';
 import { Section, SectionHeading, BodyText, RubricText, Divider } from '../components/OfficeSection';
 import { PsalmView } from '../components/PsalmView';
 import { resolveAppointedPsalm } from '../utils/psalmLookup';
@@ -47,7 +47,6 @@ const GLORIA_PATRI =
 
 function AppointedPsalms({ type, date }: { type: 'morning' | 'evening'; date: Date }) {
   const { colors, sizes, lineHeights } = useTheme();
-  const gloriaInSeason = showGloriaPatri(getLiturgicalSeason(date));
   const appointedKey = getAppointedPsalmsKey(date);
   const readings = getAppointedReadings(date, type);
   const appointedRefs: string[] = readings.psalms;
@@ -70,10 +69,7 @@ function AppointedPsalms({ type, date }: { type: 'morning' | 'evening'; date: Da
         ) : (
           <RubricText noMark text="[Psalms for this day — to be added]" />
         )}
-        {!gloriaInSeason && (
-          <RubricText noMark text="The Gloria Patri is omitted in Advent, Pre-Lent, and Lent." />
-        )}
-        {gloriaInSeason && psalms.length > 0 && (
+        {psalms.length > 0 && (
           <View style={{ marginTop: 8 }}>
             <RubricText text="At the end of the Psalms shall be said or sung," />
             <SectionHeading text="Gloria Patri" />

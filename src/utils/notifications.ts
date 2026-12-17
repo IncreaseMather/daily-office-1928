@@ -35,8 +35,9 @@ const MORNING_SENTENCES: Record<LiturgicalSeason, string> = {
   'Pre-Lent':  'If we say we have no sin, we deceive ourselves, but if we confess our sins, God is faithful and just to forgive us our sins.',
   Lent:        'If we say we have no sin, we deceive ourselves, but if we confess our sins, God is faithful and just to forgive us our sins.',
   Easter:      'Alleluia! Christ is risen! The Lord is risen indeed, Alleluia!',
+  Ascensiontide: 'Seeing that we have a great High Priest, that is passed into the heavens, Jesus the Son of God, let us come boldly unto the throne of grace.',
   Whitsuntide: 'Ye shall receive power, after that the Holy Ghost is come upon you.',
-  Trinity:     'O Lord, open thou our lips. And our mouth shall shew forth thy praise.',
+  Trinity:     'O Lord, open thou our lips. And our mouth shall show forth thy praise.',
 };
 
 const EVENING_SENTENCES: Record<LiturgicalSeason, string> = {
@@ -46,6 +47,7 @@ const EVENING_SENTENCES: Record<LiturgicalSeason, string> = {
   'Pre-Lent':  'Seek the Lord while he may be found, call upon him while he is near.',
   Lent:        'Seek the Lord while he may be found, call upon him while he is near.',
   Easter:      'Thanks be to God, who gives us the victory through our Lord Jesus Christ.',
+  Ascensiontide: 'Christ is not entered into the holy places made with hands, but into heaven itself, now to appear in the presence of God for us.',
   Whitsuntide: 'The love of God is shed abroad in our hearts by the Holy Ghost which is given unto us.',
   Trinity:     'O God, make speed to save us. O Lord, make haste to help us.',
 };

@@ -117,11 +117,11 @@ export function SettingsProvider({ children }: { children: React.ReactNode }) {
         if (m[K.DARK_MODE])    setDarkS(m[K.DARK_MODE] === 'true');
         if (m[K.FONT_SIZE])    setFontS(m[K.FONT_SIZE] as FontSize);
         if (m[K.MP_ENABLED])   setMpEnabledS(m[K.MP_ENABLED] === 'true');
-        if (m[K.MP_TIME])      setMpTimeS(m[K.MP_TIME]);
+        if (m[K.MP_TIME])      setMpTimeS(m[K.MP_TIME]!);
         if (m[K.EP_ENABLED])      setEpEnabledS(m[K.EP_ENABLED] === 'true');
-        if (m[K.EP_TIME])         setEpTimeS(m[K.EP_TIME]);
+        if (m[K.EP_TIME])         setEpTimeS(m[K.EP_TIME]!);
         if (m[K.LITANY_ENABLED])      setLitanyS(m[K.LITANY_ENABLED] === 'true');
-        if (m[K.LITANY_DAYS])        { try { setLitanyDaysS(JSON.parse(m[K.LITANY_DAYS])); } catch {} }
+        if (m[K.LITANY_DAYS])        { try { setLitanyDaysS(JSON.parse(m[K.LITANY_DAYS]!)); } catch {} }
         if (m[K.BIBLE_TRANSLATION])        setBibleTransS(m[K.BIBLE_TRANSLATION] as BibleTranslation);
         if (m[K.DEUTEROCANON_TRANSLATION]) setDeuterocanonS(m[K.DEUTEROCANON_TRANSLATION] as DeuterocanonTranslation);
       } catch {

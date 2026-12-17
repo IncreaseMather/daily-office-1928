@@ -6,7 +6,7 @@
       "id": "venite",
       "title": "Venite, exultemus Domino",
       "reference": "Psalm 95:1\u20137; 96:9, 13",
-      "rubric": "Then shall be sung or said the following Anthem; except on Easter Day. It may be omitted on Ash Wednesday and Good Friday.",
+      "rubric": "Then shall be said or sung the following Canticle; except on those days for which other Canticles are appointed; and except also, that Psalm 95 may be used in this place. But Note, That on Ash Wednesday and Good Friday the Venite may be omitted.",
       "verses": [
         "O COME, let us sing unto the LORD; * let us heartily rejoice in the strength of our salvation.",
         "Let us come before his presence with thanksgiving; * and show ourselves glad in him with psalms.",
@@ -16,7 +16,7 @@
         "O come, let us worship and fall down, * and kneel before the LORD our Maker.",
         "For he is the Lord our God; * and we are the people of his pasture, and the sheep of his hand.",
         "O worship the LORD in the beauty of holiness; * let the whole earth stand in awe of him.",
-        "For he cometh, for he cometh to judge the earth; * and with righteousness to judge the world, and the peoples with his truth."
+        "For he cometh, for he cometh to judge the earth; * and with righteousness to judge the world, and the people with his truth."
       ],
       "gloria": true
     },
@@ -25,7 +25,7 @@
       "id": "easter-anthems",
       "title": "Easter Anthems",
       "reference": "I Cor. v. 7–8; Rom. vi. 9–11; I Cor. xv. 20–22",
-      "rubric": "In place of the Venite, on Easter Day shall be sung or said the following Anthem.",
+      "rubric": "At Morning Prayer, instead of the Venite, the following shall be said, and may be said throughout the Octave.",
       "verses": [
         "Christ our Passover is sacrificed for us: * therefore let us keep the feast;\nNot with the old leaven, nor with the leaven of malice and wickedness: * but with the unleavened bread of sincerity and truth.   I Cor. v. 7, 8.",
         "Christ being raised from the dead dieth no more: * death hath no more dominion over him.\nFor in that he died, he died unto sin once: * but in that he liveth, he liveth unto God.\nLikewise reckon ye also yourselves to be dead indeed unto sin: * but alive unto God through Jesus Christ our Lord.   Rom. vi. 9, 10, 11.",
@@ -37,7 +37,7 @@
     "teDeum": {
       "id": "te-deum",
       "title": "Te Deum laudamus",
-      "rubric": "Then shall be sung or said the following Hymn; except on Sundays in Lent and the Twenty-fifth Day of December, when the Benedictus es shall be used.",
+      "rubric": "Here shall be said or sung the following Hymn.",
       "verses": [
         "WE praise thee, O God; we acknowledge thee to be the Lord.",
         "All the earth doth worship thee, the Father everlasting.",
@@ -75,7 +75,7 @@
       "id": "benedictus",
       "title": "Benedictus",
       "reference": "St. Luke i. 68",
-      "rubric": "Then shall be sung or said the following Canticle.",
+      "rubric": "And after that shall be sung or said the Hymn following. But Note, That, save on the Sundays in Advent, the latter portion thereof may be omitted.",
       "verses": [
         "BLESSED be the Lord God of Israel; * for he hath visited and redeemed his people;",
         "And hath raised up a mighty salvation for us, * in the house of his servant David;",
@@ -97,7 +97,7 @@
       "id": "jubilate",
       "title": "Jubilate Deo",
       "reference": "Psalm 100",
-      "rubric": "Or this Psalm, instead of the Benedictus.",
+      "rubric": "Or this Psalm.",
       "verses": [
         "O BE joyful in the LORD, all ye lands: * serve the LORD with gladness, and come before his presence with a song.",
         "Be ye sure that the LORD he is God; it is he that hath made us, and not we ourselves; * we are his people, and the sheep of his pasture.",
@@ -110,7 +110,7 @@
   "id": "benedicite",
   "title": "Benedicite, omnia opera Domini",
   "reference": "Song of the Three Children",
-  "rubric": "To be used especially in Advent and Lent instead of the Te Deum.",
+  "rubric": "Or this,",
   "verses": [
     "O ALL ye Works of the Lord, bless ye the Lord: * praise him, and magnify him for ever.",
     "O ye Angels of the Lord, bless ye the Lord: * praise him, and magnify him for ever.",
@@ -151,7 +151,7 @@
     "id": "benedictus-dominus",
     "title": "Benedictus es, Domine",
     "reference": "Song of the Three Young Men, 29\u201334",
-    "rubric": "To be used on Sundays in Lent, and on the Twenty-fifth Day of December, instead of the Te Deum.",
+    "rubric": "Or this Canticle.",
     "verses": [
       "BLESSÈD art thou, O Lord God of our fathers: * praised and exalted above all for ever.",
       "Blessèd art thou for the Name of thy Majesty: * praised and exalted above all for ever.",
@@ -169,17 +169,17 @@
       "id": "magnificat",
       "title": "Magnificat",
       "reference": "St. Luke i. 46",
-      "rubric": "Then shall be said or sung the following Hymn; the People standing.",
+      "rubric": "After which shall be sung or said the Hymn called Magnificat, as followeth. But, NOTE, That the Minister, at his discretion, may omit one of the Lessons in Evening Prayer, the Lesson read being followed by one of the Evening Canticles.",
       "verses": [
-        "My soul doth magnify the Lord: * and my spirit hath rejoiced in God my Saviour.",
-        "For he hath regarded: * the lowliness of his hand-maiden.",
-        "For behold, from henceforth: * all generations shall call me blessèd.",
-        "For he that is mighty hath magnified me: * and holy is his Name.",
-        "And his mercy is on them that fear him: * throughout all generations.",
-        "He hath shewed strength with his arm: * he hath scattered the proud in the imagination of their hearts.",
-        "He hath put down the mighty from their seat: * and hath exalted the humble and meek.",
-        "He hath filled the hungry with good things: * and the rich he hath sent empty away.",
-        "He remembering his mercy hath holpen his servant Israel: * as he promised to our forefathers, Abraham and his seed, for ever."
+        "My soul doth magnify the Lord, * and my spirit hath rejoiced in God my Saviour.",
+        "For he hath regarded * the lowliness of his handmaiden.",
+        "For behold, from henceforth * all generations shall call me blessèd.",
+        "For he that is mighty hath magnified me; * and holy is his Name.",
+        "And his mercy is on them that fear him * throughout all generations.",
+        "He hath showed strength with his arm; * he hath scattered the proud in the imagination of their hearts.",
+        "He hath put down the mighty from their seat, * and hath exalted the humble and meek.",
+        "He hath filled the hungry with good things; * and the rich he hath sent empty away.",
+        "He remembering his mercy hath holpen his servant Israel; * as he promised to our forefathers, Abraham and his seed, for ever."
       ],
       "gloria": true
     },
@@ -188,7 +188,7 @@
       "id": "nunc-dimittis",
       "title": "Nunc Dimittis",
       "reference": "St. Luke ii. 29",
-      "rubric": "Then shall be said or sung the following Hymn; the People standing.",
+      "rubric": "And after that shall be sung or said the Hymn called Nunc dimittis, as followeth.",
       "verses": [
         "LORD, now lettest thou thy servant depart in peace, * according to thy word.",
         "For mine eyes have seen * thy salvation,",
@@ -202,18 +202,18 @@
       "id": "cantate-domini",
       "title": "Cantate Domino",
       "reference": "Psalm 98",
-      "rubric": "Or this Psalm, instead of the Magnificat.",
+      "rubric": "Or this Psalm.",
       "verses": [
-        "O sing unto the Lord a new song: * for he hath done marvellous things.",
-        "With his own right hand, and with his holy arm: * hath he gotten himself the victory.",
-        "The Lord declared his salvation: * his righteousness hath he openly shewed in the sight of the heathen.",
-        "He hath remembered his mercy and truth toward the house of Israel: * and all the ends of the world have seen the salvation of our God.",
-        "Shew yourselves joyful unto the Lord, all ye lands: * sing, rejoice, and give thanks.",
-        "Praise the Lord upon the harp: * sing to the harp with a psalm of thanksgiving.",
-        "With trumpets also and shawms: * O shew yourselves joyful before the Lord the King.",
-        "Let the sea make a noise, and all that therein is: * the round world, and they that dwell therein.",
-        "Let the floods clap their hands, and let the hills be joyful together before the Lord: * for he is come to judge the earth.",
-        "With righteousness shall he judge the world: * and the people with equity."
+        "O SING unto the LORD a new song; * for he hath done marvellous things.",
+        "With his own right hand, and with his holy arm, * hath he gotten himself the victory.",
+        "The LORD declared his salvation; * his righteousness hath he openly showed in the sight of the heathen.",
+        "He hath remembered his mercy and truth toward the house of Israel; * and all the ends of the world have seen the salvation of our God.",
+        "Show yourselves joyful unto the LORD, all ye lands; * sing, rejoice, and give thanks.",
+        "Praise the LORD upon the harp; * sing to the harp with a psalm of thanksgiving.",
+        "With trumpets also and shawms, * O show yourselves joyful before the LORD, the King.",
+        "Let the sea make a noise, and all that therein is; * the round world, and they that dwell therein.",
+        "Let the floods clap their hands, and let the hills be joyful together before the LORD; * for he cometh to judge the earth.",
+        "With righteousness shall he judge the world, * and the people with equity."
       ],
       "gloria": true
     },
@@ -222,13 +222,13 @@
       "id": "deus-misereatur",
       "title": "Deus misereatur",
       "reference": "Psalm 67",
-      "rubric": "Or this Psalm, instead of the Nunc Dimittis.",
+      "rubric": "Or else this Psalm.",
       "verses": [
         "GOD be merciful unto us, and bless us, * and show us the light of his countenance, and be merciful unto us;",
         "That thy way may be known upon earth, * thy saving health among all nations.",
-        "Let the peoples praise thee, O God; * yea, let all the peoples praise thee.",
+        "Let the people praise thee, O God; * yea, let all the people praise thee.",
         "O let the nations rejoice and be glad; * for thou shalt judge the folk righteously, and govern the nations upon earth.",
-        "Let the peoples praise thee, O God; * yea, let all the peoples praise thee.",
+        "Let the people praise thee, O God; * yea, let all the people praise thee.",
         "Then shall the earth bring forth her increase; * and God, even our own God, shall give us his blessing.",
         "God shall bless us; * and all the ends of the world shall fear him."
       ],
@@ -239,7 +239,7 @@
       "id": "bonum-est-confiteri",
       "title": "Bonum est confiteri",
       "reference": "Psalm 92:1\u20134",
-      "rubric": "Or this Psalm.",
+      "rubric": "Or this.",
       "verses": [
         "It is a good thing to give thanks unto the Lord, * and to sing praises unto thy Name, O Most Highest;",
         "To tell of thy loving-kindness early in the morning, * and of thy truth in the night-season;",
@@ -253,7 +253,7 @@
       "id": "benedic-anima-mea",
       "title": "Benedic, anima mea",
       "reference": "Psalm 103:1\u20134, 20\u201322",
-      "rubric": "Or this Psalm.",
+      "rubric": "Or this.",
       "verses": [
         "PRAISE the LORD, O my soul; * and all that is within me, praise his holy Name.",
         "Praise the LORD, O my soul, * and forget not all his benefits:",

@@ -115,66 +115,54 @@ export function omitVenite(date: Date): boolean {
   return isAshWednesday(date) || isGoodFriday(date);
 }
 
-/**
- * The Benedictus es (Song of the Three Young Men) replaces the Te Deum
- * on Sundays in Lent and on Christmas Day.
- * 1928 American BCP, Morning Prayer rubric after the First Lesson.
- */
-export function useBenedictusEs(date: Date): boolean {
-  return isChristmasDay(date) || isLentSunday(date);
-}
-
 // ─── Seasonal invitatory antiphon for the Venite ──────────────────────────
 
 /**
- * Returns the appointed seasonal invitatory antiphon to precede the Venite,
- * or null if no special antiphon is appointed.
- * Antiphons follow the tradition of the 1928 American BCP and its sources.
+ * The invitatory "On the days hereafter named, here may be sung or said"
+ * before the Venite (1928 BCP, Morning Prayer), or null on other days.
  */
 export function getVeniteInvitatory(date: Date): string | null {
   const d = daysFromEasterFor(date);
   const month = date.getMonth() + 1;
   const day = date.getDate();
+  const holy = getObservedHolyDay(date)?.key;
 
-  // Trinity Sunday (dfe 56)
-  if (isTrinitySunday(date)) {
-    return 'Father, Son, and Holy Ghost, one God; * O come, let us adore him.';
+  // On the Sundays in Advent.
+  if (getLiturgicalSeason(date) === 'Advent' && date.getDay() === 0) {
+    return 'Our King and Saviour draweth nigh: O come, let us adore him.';
   }
-  // Whitsunday and six days after (dfe 49–55)
-  if (d >= 49 && d <= 55) {
-    return 'Alleluia. The Spirit of the Lord filleth the world; * O come, let us adore him. Alleluia.';
+  // On Christmas Day and until the Epiphany.
+  if ((month === 12 && day >= 25) || (month === 1 && day <= 5)) {
+    return 'Alleluia. Unto us a child is born: O come, let us adore him.';
   }
-  // Ascension Day through Whitsunday Eve (dfe 39–48)
-  if (d >= 39 && d <= 48) {
-    return 'Alleluia. Christ the Lord ascendeth into heaven; * O come, let us adore him. Alleluia.';
+  // On the Epiphany and seven days after, and on the Feast of the Transfiguration.
+  if ((month === 1 && day >= 6 && day <= 13) || holy === 'transfiguration') {
+    return 'The Lord hath manifested forth his glory: O come, let us adore him.';
   }
-  // Monday in Easter Week through Ascension Eve (dfe 1–38)
+  // On Monday in Easter Week, and until Ascension Day.
   if (d >= 1 && d <= 38) {
-    return 'Alleluia. The Lord is risen indeed; * O come, let us adore him. Alleluia.';
+    return 'Alleluia. The Lord is risen indeed: O come, let us adore him. Alleluia.';
   }
-  // Christmas Day and until Epiphany (Dec 25 – Jan 5)
-  if ((month === 12 && day === 25) || (month === 12 && day > 25) || (month === 1 && day <= 5)) {
-    return 'Alleluia. Unto us a child is born; * O come, let us adore him. Alleluia.';
+  // On Ascension Day and until Whitsunday.
+  if (d >= 39 && d <= 48) {
+    return 'Alleluia. Christ the Lord ascended into heaven: O come, let us adore him. Alleluia.';
   }
-  // The Epiphany and seven days after (Jan 6–13)
-  if (month === 1 && day >= 6 && day <= 13) {
-    return 'The Lord hath manifested forth his glory; * O come, let us adore him.';
+  // On Whitsunday and six days after.
+  if (d >= 49 && d <= 55) {
+    return 'Alleluia. The Spirit of the Lord filleth the world: O come, let us adore him. Alleluia.';
   }
-  // The Transfiguration (Aug 6)
-  if (month === 8 && day === 6) {
-    return 'The Lord hath manifested forth his glory; * O come, let us adore him.';
+  // On Trinity Sunday.
+  if (d === 56) {
+    return 'Father, Son, and Holy Ghost, One God: O come, let us adore him.';
   }
-  // The Purification (Feb 2) and The Annunciation (Mar 25)
-  if ((month === 2 && day === 2) || (month === 3 && day === 25)) {
-    return 'The Word was made flesh, and dwelt among us; * O come, let us adore him.';
+  // On the Purification and the Annunciation.
+  if (holy === 'purification' || holy === 'annunciation') {
+    return 'The Word was made flesh: O come, let us adore him.';
   }
-
-  const season = getLiturgicalSeason(date);
-  // Sundays in Advent
-  if (season === 'Advent') {
-    return 'Our King and Saviour draweth nigh; * O come, let us adore him.';
+  // On other Festivals for which a proper Epistle and Gospel are ordered.
+  if (holy) {
+    return 'The Lord is glorious in his saints: O come, let us adore him.';
   }
-
   return null;
 }
 
@@ -238,11 +226,6 @@ export function getLiturgicalSeason(date: Date = new Date()): LiturgicalSeason {
   if (dfe > 49 && ts < adventStart.getTime()) return 'Trinity';
 
   return 'Trinity';
-}
-
-/** Returns true when the Gloria Patri should be sung (omitted in Advent, Pre-Lent, and Lent). */
-export function showGloriaPatri(season: LiturgicalSeason): boolean {
-  return season !== 'Advent' && season !== 'Lent' && season !== 'Pre-Lent';
 }
 
 /** Returns the traditional Anglican display label for a liturgical season. */

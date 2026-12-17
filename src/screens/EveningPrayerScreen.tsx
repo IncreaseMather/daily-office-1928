@@ -8,7 +8,7 @@ import { formatLiturgicalDate, formatShortDate } from '../utils/dateHelpers';
 import { useSelectedDate } from '../context/SelectedDateContext';
 import { CalendarPicker } from '../components/CalendarPicker';
 import {
-  getLiturgicalSeason, showGloriaPatri, getSeasonDisplayLabel,
+  getLiturgicalSeason, getSeasonDisplayLabel,
   isGoodFriday, isAscensiontide, isWhitsuntide, isTrinitySunday,
   getCollectsOfTheDay,
   getFeastDay, getAppointedPsalmsKey, getSundayDisplayName,
@@ -144,18 +144,18 @@ const CONFESSION =
 const LORDS_PRAYER =
   'Our Father, who art in heaven, Hallowed be thy Name. Thy kingdom come. Thy will be done, On earth as it is in heaven. ' +
   'Give us this day our daily bread. And forgive us our trespasses, As we forgive those who trespass against us. ' +
-  'And lead us not into temptation, But deliver us from evil. ' +
+  'And lead us not into temptation; But deliver us from evil: ' +
   'For thine is the kingdom, and the power, and the glory, for ever and ever. Amen.';
 
 const EXHORTATION =
-  'Dearly beloved brethren, the Scripture moveth us in sundry places to acknowledge and confess our manifold sins and wickedness; ' +
+  'Dearly beloved brethren, the Scripture moveth us, in sundry places, to acknowledge and confess our manifold sins and wickedness; ' +
   'and that we should not dissemble nor cloak them before the face of Almighty God our heavenly Father; but confess them with an ' +
   'humble, lowly, penitent, and obedient heart; to the end that we may obtain forgiveness of the same, by his infinite goodness ' +
-  'and mercy. And although we ought at all times humbly to acknowledge our sins before God; yet ought we most chiefly so to do, ' +
+  'and mercy. And although we ought, at all times, humbly to acknowledge our sins before God; yet ought we chiefly so to do, ' +
   'when we assemble and meet together to render thanks for the great benefits that we have received at his hands, to set forth ' +
   'his most worthy praise, to hear his most holy Word, and to ask those things which are requisite and necessary, as well for ' +
-  'the body as the soul. Wherefore I pray and beseech you, as many as are here present, to accompany me with a pure heart and ' +
-  'humble voice unto the throne of the heavenly grace.';
+  'the body as the soul. Wherefore I pray and beseech you, as many as are here present, to accompany me with a pure heart, and ' +
+  'humble voice, unto the throne of the heavenly grace, saying\u2014';
 
 // Map lectionary book names → traditional 1928 BCP display names
 const BCP_BOOK_NAMES: Record<string, string> = {
@@ -180,7 +180,6 @@ export function EveningPrayerScreen() {
   const { selectedDate: today, isViewingToday, setSelectedDate, resetToToday } = useSelectedDate();
   const [calOpen, setCalOpen] = useState(false);
   const season = getLiturgicalSeason(today);
-  const gloriaInSeason = showGloriaPatri(season);
   const feastDay = getFeastDay(today);
   const sundayName = getSundayDisplayName(today);
   const insets = useSafeAreaInsets();
@@ -211,7 +210,10 @@ export function EveningPrayerScreen() {
     ...catholic.names,
   ];
 
-  const absolution = (collectsData.common as any).absolution[priestAbsolutionForm as PriestAbsolutionForm];
+  const absolutions = (collectsData.common as any).absolution;
+  const absolution: string = priestAbsolutionForm === 'precatory'
+    ? absolutions.eveningPrecatory
+    : absolutions[priestAbsolutionForm as PriestAbsolutionForm];
 
   const appointedKey = getAppointedPsalmsKey(today);
   const readings = getAppointedReadings(today, 'evening');
@@ -269,10 +271,10 @@ export function EveningPrayerScreen() {
                    : creedChoice === 'athanasian' ? 'The Athanasian Creed'
                    : "The Apostles' Creed";
   const creedRubric = creedChoice === 'nicene'
-    ? `Then shall be said the Nicene Creed by the ${ministerTerm} and People, standing.`
+    ? `Then shall be said the Creed commonly called the Nicene, by the ${ministerTerm} and the People, standing.`
     : creedChoice === 'athanasian'
     ? 'The Creed commonly called the Athanasian.'
-    : `Then shall be said the Apostles' Creed by the ${ministerTerm} and People, standing.`;
+    : `Then shall be said the Apostles' Creed by the ${ministerTerm} and the People, standing. And any Churches may, instead of the words, He descended into hell, use the words, He went into the place of departed spirits, which are considered as words of the same meaning in the Creed.`;
 
   // ── Section navigation ──────────────────────────────────────────────────────
   function scrollToSection(key: string) {
@@ -334,30 +336,29 @@ export function EveningPrayerScreen() {
 
         <View onLayout={markSection('opening')}>
           <Section title="Opening Sentence">
-            <RubricText text={`The ${ministerTerm} shall begin the Evening Prayer by reading with a loud voice one or more of the following Sentences of Scripture.`} />
+            <RubricText text={`The ${ministerTerm} shall begin the Evening Prayer by reading one or more of the following Sentences of Scripture; and then he shall say that which is written after them.`} />
             {openingSentences.map((s2, i) => <BodyText key={`os-${i}`} text={s2} />)}
           </Section>
         </View>
 
         <View style={s.block}>
-          <RubricText text={`Then the ${ministerTerm} shall read the Exhortation, or a part thereof, or shall say,`} />
           <BodyText text="LET us humbly confess our sins unto Almighty God." />
-          <OrDivider />
+          <RubricText text="Or else he shall say as followeth." />
           <BodyText text={EXHORTATION} />
         </View>
         <Divider />
 
         <Section title="A General Confession">
-          <RubricText text={`Then shall the ${ministerTerm} and People, all kneeling, say the General Confession.`} />
+          <RubricText text={`To be said by the whole Congregation, after the ${ministerTerm}, all kneeling.`} />
           <BodyText text={CONFESSION} />
         </Section>
 
         {leadType === 'priest' ? (
-          <Section title="The Absolution">
-            <RubricText text="Then shall the Priest (or Bishop, if he be present) stand and pronounce the Absolution." />
+          <Section title="The Declaration of Absolution, or Remission of Sins">
+            <RubricText text="To be made by the Priest alone, standing; the People still kneeling." />
             <BodyText
               text={absolution}
-              crossAfter={priestAbsolutionForm === 'precatory' ? 'have mercy upon you' : 'He pardoneth and absolveth'}
+              crossAfter={priestAbsolutionForm === 'precatory' ? 'Remission of all your sins' : 'He pardoneth and absolveth'}
             />
           </Section>
         ) : layAbsolution === 'kyrie' ? (
@@ -376,15 +377,16 @@ export function EveningPrayerScreen() {
         <Divider />
 
         <Section title="The Lord's Prayer">
-          <RubricText text={`Then the ${ministerTerm} shall say the Lord's Prayer; the People repeating after him every Petition.`} />
+          <RubricText text={`Then the ${ministerTerm} shall kneel, and say the Lord's Prayer; the People still kneeling, and repeating it with him.`} />
           <BodyText text={LORDS_PRAYER} crossAfter="lead us not into temptation" />
         </Section>
         <Divider />
 
         <Section title="Versicles and Responses">
-          <RubricText text="Then shall be said," />
+          <RubricText text="Then likewise he shall say," />
           <MinisterText text="O Lord, open thou our lips." />
-          <PeopleText text="And our mouth shall shew forth thy praise." />
+          <PeopleText text="And our mouth shall show forth thy praise." />
+          <RubricText text={`Here, all standing up, the ${ministerTerm} shall say,`} />
           <MinisterText text="Glory be to the Father, and to the Son, and to the Holy Ghost;" />
           <PeopleText text="As it was in the beginning, is now, and ever shall be, world without end. Amen." />
           <MinisterText text="Praise ye the Lord." />
@@ -394,7 +396,7 @@ export function EveningPrayerScreen() {
 
         <View onLayout={markSection('psalms')}>
           <Section title="The Psalms">
-            <RubricText text="Then shall follow the Psalms in order as they are appointed." />
+            <RubricText text="Then shall follow a Portion of the Psalms, according to the Use of this Church. And at the end of every Psalm, and likewise at the end of the Magnificat, Cantate Domino, Bonum est confiteri, Nunc dimittis, Deus misereatur, Benedic anima mea, may be sung or said the Gloria Patri; and at the end of the whole portion or Selection of Psalms for the day, shall be sung or said the Gloria Patri, or else the Gloria in excelsis, as followeth." />
             {readings.properNote ? <RubricText noMark text={readings.properNote} /> : null}
             {psalmVerses.length > 0 ? (
               <>
@@ -408,14 +410,11 @@ export function EveningPrayerScreen() {
             )}
             {psalmVerses.length > 0 && (
               <View style={s.psalmClose}>
-                {gloriaInSeason ? (
-                  <>
-                    <SectionHeading text="Gloria in Excelsis" />
-                    <Text style={s.gloriaText}>{withSignOfTheCross(GLORIA_IN_EXCELSIS_EP, 'in the glory of God the Father')}</Text>
-                  </>
-                ) : (
-                  <RubricText noMark text="The Gloria in Excelsis is omitted in Advent, Pre-Lent, and Lent." />
-                )}
+                <SectionHeading text="Gloria Patri" />
+                <Text style={s.gloriaText}>{GLORIA_PATRI}</Text>
+                <OrDivider />
+                <SectionHeading text="Gloria in Excelsis" />
+                <Text style={s.gloriaText}>{withSignOfTheCross(GLORIA_IN_EXCELSIS_EP, 'in the glory of God the Father')}</Text>
               </View>
             )}
           </Section>
@@ -423,7 +422,7 @@ export function EveningPrayerScreen() {
 
         <View onLayout={markSection('lesson1')}>
           <Section title="The First Lesson">
-            <RubricText text="Here shall be read the First Lesson, taken out of the Old Testament as is appointed." />
+            <RubricText text="Then shall be read the First Lesson, according to the Table or Calendar." />
             {epFirstRef ? (
               <>
                 <RubricText text={'Here beginneth ' + bcpDisplayRef(epFirstRef) + '.'} />
@@ -440,15 +439,15 @@ export function EveningPrayerScreen() {
           </Section>
         </View>
 
-        <CanticleView canticle={magnificat} showGloria={gloriaInSeason} />
+        <CanticleView canticle={magnificat} />
         <OrDivider />
-        <CanticleView canticle={cantateDomini} showGloria={gloriaInSeason} />
+        <CanticleView canticle={cantateDomini} />
         <OrDivider />
-        <CanticleView canticle={bonumEstConfiteri} showGloria={gloriaInSeason} />
+        <CanticleView canticle={bonumEstConfiteri} />
 
         <View onLayout={markSection('lesson2')}>
           <Section title="The Second Lesson">
-            <RubricText text="Here shall be read the Second Lesson, taken out of the New Testament as is appointed." />
+            <RubricText text="Then a Lesson of the New Testament, as it is appointed." />
             {epSecondRef ? (
               <>
                 <RubricText text={'Here beginneth ' + bcpDisplayRef(epSecondRef) + '.'} />
@@ -465,11 +464,11 @@ export function EveningPrayerScreen() {
           </Section>
         </View>
 
-        <CanticleView canticle={nuncDimittis} showGloria={gloriaInSeason} />
+        <CanticleView canticle={nuncDimittis} />
         <OrDivider />
-        <CanticleView canticle={deusMisereatur} showGloria={gloriaInSeason} />
+        <CanticleView canticle={deusMisereatur} />
         <OrDivider />
-        <CanticleView canticle={benedicAnimaMea} showGloria={gloriaInSeason} />
+        <CanticleView canticle={benedicAnimaMea} />
 
         <View onLayout={markSection('creed')}>
           <Section title={creedTitle}>
@@ -492,7 +491,7 @@ export function EveningPrayerScreen() {
         <Divider />
 
         <Section title="The Prayers">
-          <RubricText text={`Then the ${ministerTerm}, turning to the People, shall say,`} />
+          <RubricText text={`And after that, these Prayers following, the People devoutly kneeling; the ${ministerTerm} first pronouncing,`} />
           {leadType === 'priest' ? (
             <>
               <MinisterText text="The Lord be with you." />
@@ -508,8 +507,7 @@ export function EveningPrayerScreen() {
           <View style={s.spacer} />
           <RubricText text="Here, if it hath not already been said, shall follow the Lord's Prayer." />
           <View style={s.spacer} />
-          <RubricText text="Then shall be said," />
-          <MinisterText text="O Lord, shew thy mercy upon us." />
+          <MinisterText text="O Lord, show thy mercy upon us." />
           <PeopleText text="And grant us thy salvation." />
           <MinisterText text="O Lord, save the State." />
           <PeopleText text="And mercifully hear us when we call upon thee." />
@@ -526,7 +524,7 @@ export function EveningPrayerScreen() {
 
         <View onLayout={markSection('collects')}>
           <Section title="The Collect of the Day">
-            <RubricText text="Then shall follow the Collect of the Day." />
+            <RubricText text="Then shall be said the Collect of the Day, and after that the Collects and Prayers following." />
             {properCollects.length > 0 ? (
               properCollects.map((c, i) => (
                 <React.Fragment key={i}>
@@ -553,6 +551,8 @@ export function EveningPrayerScreen() {
         <Section title="A Collect for Aid against Perils">
           <BodyText text={collectForAid} />
         </Section>
+        <RubricText text="In places where it may be convenient, here followeth the Anthem." />
+        <RubricText text={`The ${ministerTerm} may here end the Evening Prayer with such Prayer, or Prayers, taken out of this Book, as he shall think fit.`} />
         <Divider />
 
         <Section title="A Prayer for the President of the United States and all in Civil Authority">
@@ -567,8 +567,8 @@ export function EveningPrayerScreen() {
         <Divider />
 
         <Section title="A General Thanksgiving">
-          <RubricText text={`To be said by the whole Congregation, after the ${ministerTerm}, all kneeling.`} />
           <BodyText text={generalThanksgiving} />
+          <RubricText text={`Note, That the General Thanksgiving may be said by the Congregation with the ${ministerTerm}.`} />
         </Section>
         <Section title="A Prayer of St. Chrysostom">
           <BodyText text={prayerOfChrysostom} />

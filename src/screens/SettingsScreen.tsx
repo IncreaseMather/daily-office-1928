@@ -644,8 +644,8 @@ export function SettingsScreen() {
             label="Absolution"
             hint="Choose which form of the Absolution to pronounce."
             options={[
-              { value: 'declaratory', label: 'Declaratory', description: 'He pardoneth and absolveth all those who truly repent… (the traditional form)' },
-              { value: 'precatory',   label: 'Precatory',   description: 'Have mercy upon you; pardon and deliver you from all your sins…' },
+              { value: 'declaratory', label: 'Declaratory', description: 'He pardoneth and absolveth all those who truly repent… (the form printed in the Office)' },
+              { value: 'precatory',   label: 'Precatory',   description: 'Morning: the Absolution from the Holy Communion (Have mercy upon you…). Evening: The Almighty and Merciful God grant you Absolution…' },
             ]}
             value={priestAbsolutionForm}
             onSelect={setPriestAbsolutionForm}
