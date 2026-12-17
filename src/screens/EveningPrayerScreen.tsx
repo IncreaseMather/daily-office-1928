@@ -10,7 +10,7 @@ import { CalendarPicker } from '../components/CalendarPicker';
 import {
   getLiturgicalSeason, showGloriaPatri, getSeasonDisplayLabel,
   isGoodFriday, isAscensiontide, isWhitsuntide, isTrinitySunday,
-  getProperCollectKeys, showLentDailyCollect,
+  getCollectsOfTheDay,
   getFeastDay, getAppointedPsalmsKey, getSundayDisplayName,
 } from '../utils/liturgicalCalendar';
 import {
@@ -22,12 +22,11 @@ import { PsalmView } from '../components/PsalmView';
 import { useSettings, useTheme, type PriestAbsolutionForm } from '../context/SettingsContext';
 import { getCatholicAdditions } from '../utils/catholicFeasts';
 import { ShorterFormScreen } from './ShorterFormScreen';
+import { getAppointedReadings } from '../utils/readings';
 
 import collectsData from '../data/collects.json';
 import canticlesData from '../data/canticles.json';
 import psalmsData from '../data/psalms.json';
-import appointedPsalmsData from '../data/appointedPsalms.json';
-import lectionaryData from '../data/lectionary.json';
 import lessonsData             from '../data/lessons.json';
 import lessonsRsv              from '../data/lessons-rsv.json';
 import lessonsEsv              from '../data/lessons-esv.json';
@@ -197,14 +196,14 @@ export function EveningPrayerScreen() {
   if (shorterForm) return <ShorterFormScreen type="evening" />;
 
   const proper = (collectsData as any).proper;
-  const properCollectKeys = getProperCollectKeys(today);
-  const properCollectTexts: string[] = properCollectKeys.map(k => proper[k]).filter(Boolean);
-  const appendLentCollect = showLentDailyCollect(today);
+  const properCollects = getCollectsOfTheDay(today)
+    .map(e => ({ text: proper[e.key] as string | undefined, rubric: e.rubric }))
+    .filter((c): c is { text: string; rubric: string | undefined } => Boolean(c.text));
   const catholic = catholicFeasts
     ? getCatholicAdditions(
         today,
         feastDay?.name ?? null,
-        appendLentCollect ? [...properCollectTexts, proper.ashWednesday] : properCollectTexts,
+        properCollects.map(c => c.text),
       )
     : { names: [] as string[], collects: [] as string[] };
   const headingNames = [
@@ -215,7 +214,8 @@ export function EveningPrayerScreen() {
   const absolution = (collectsData.common as any).absolution[priestAbsolutionForm as PriestAbsolutionForm];
 
   const appointedKey = getAppointedPsalmsKey(today);
-  const appointedRefs: string[] = (appointedPsalmsData as any)[appointedKey]?.evening ?? [];
+  const readings = getAppointedReadings(today, 'evening');
+  const appointedRefs: string[] = readings.psalms;
   const psalmVerses: any[] = appointedRefs
     .map((ref: string) => {
       const entry = _lookupPsalmEP(ref);
@@ -224,9 +224,8 @@ export function EveningPrayerScreen() {
     })
     .filter(Boolean);
 
-  const epLessons = (lectionaryData as any)[appointedKey]?.ep as { first: string; second: string } | undefined;
-  const epFirstRef: string | null = epLessons?.first ?? null;
-  const epSecondRef: string | null = epLessons?.second ?? null;
+  const epFirstRef: string | null = readings.first;
+  const epSecondRef: string | null = readings.second;
   const _translationMap: Record<string, any> = { kjv: lessonsData, rsv: lessonsRsv, esv: lessonsEsv, nasb: lessonsNasb, nkjv: lessonsNkjv };
   const _canonData   = _translationMap[bibleTranslation] ?? lessonsData;
   const _deuteroData = deuterocanonTranslation === 'rsv' ? lessonsRsvDeuterocanon : lessonsData;
@@ -396,6 +395,7 @@ export function EveningPrayerScreen() {
         <View onLayout={markSection('psalms')}>
           <Section title="The Psalms">
             <RubricText text="Then shall follow the Psalms in order as they are appointed." />
+            {readings.properNote ? <RubricText noMark text={readings.properNote} /> : null}
             {psalmVerses.length > 0 ? (
               <>
                 <RubricText noMark text={'Psalms ' + appointedRefs.join(', ')} />
@@ -527,22 +527,16 @@ export function EveningPrayerScreen() {
         <View onLayout={markSection('collects')}>
           <Section title="The Collect of the Day">
             <RubricText text="Then shall follow the Collect of the Day." />
-            {properCollectTexts.length > 0 ? (
-              properCollectTexts.map((text, i) => (
+            {properCollects.length > 0 ? (
+              properCollects.map((c, i) => (
                 <React.Fragment key={i}>
                   {i > 0 && <View style={s.spacer} />}
-                  <BodyText text={text} />
+                  {c.rubric ? <RubricText text={c.rubric} /> : null}
+                  <BodyText text={c.text} />
                 </React.Fragment>
               ))
             ) : (
               <RubricText noMark text="[Proper Collect — to be added]" />
-            )}
-            {appendLentCollect && (
-              <>
-                <View style={s.spacer} />
-                <RubricText text="This Collect is to be said every day in Lent, after the Collect appointed for the day, until Palm Sunday." />
-                <BodyText text={proper.ashWednesday} />
-              </>
             )}
             {catholic.collects.map((text, i) => (
               <React.Fragment key={`cath-${i}`}>

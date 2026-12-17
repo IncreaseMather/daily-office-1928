@@ -3691,6 +3691,146 @@
   },
   "trinity23Sunday": {
     "mp": {
+      "first": "Jeremiah 29:1, 4-14",
+      "second": "Titus 3:1-8"
+    },
+    "ep": {
+      "first": "Ezekiel 33:30-33",
+      "second": "1 Corinthians 4:8-16"
+    }
+  },
+  "trinity23Monday": {
+    "mp": {
+      "first": "Jeremiah 35:1-11",
+      "second": "Colossians 1:1-17"
+    },
+    "ep": {
+      "first": "Deuteronomy 6:1-9",
+      "second": "Matthew 26:1-16"
+    }
+  },
+  "trinity23Tuesday": {
+    "mp": {
+      "first": "Jeremiah 35:12-19",
+      "second": "Colossians 1:18-29; Colossians 2:1-5"
+    },
+    "ep": {
+      "first": "Deuteronomy 6:10-16, 20-25",
+      "second": "Matthew 26:17-30"
+    }
+  },
+  "trinity23Wednesday": {
+    "mp": {
+      "first": "Jeremiah 36:1-8",
+      "second": "Colossians 2:6-19"
+    },
+    "ep": {
+      "first": "Deuteronomy 7:6-13",
+      "second": "Matthew 26:31-46"
+    }
+  },
+  "trinity23Thursday": {
+    "mp": {
+      "first": "Jeremiah 36:11-19",
+      "second": "Colossians 2:20-23; Colossians 3:1-11"
+    },
+    "ep": {
+      "first": "Deuteronomy 8:1-10",
+      "second": "Matthew 26:47-56"
+    }
+  },
+  "trinity23Friday": {
+    "mp": {
+      "first": "Jeremiah 36:20-26",
+      "second": "Colossians 3:12-17"
+    },
+    "ep": {
+      "first": "Deuteronomy 8:11-20",
+      "second": "Matthew 26:57-75"
+    }
+  },
+  "trinity23Saturday": {
+    "mp": {
+      "first": "2 Kings 25:8-11, 22, 25-26",
+      "second": "Colossians 3:18-25; Colossians 4:1-6"
+    },
+    "ep": {
+      "first": "Deuteronomy 9:7-17, 25-29",
+      "second": "Matthew 27:1-10"
+    }
+  },
+  "trinity24Sunday": {
+    "mp": {
+      "first": "Malachi 3:13-18; Malachi 4:1-3",
+      "second": "Luke 10:17-24"
+    },
+    "ep": {
+      "first": "Deuteronomy 33:1-3, 26-29",
+      "second": "Jude 1:1-4, 17-25"
+    }
+  },
+  "trinity24Monday": {
+    "mp": {
+      "first": "Leviticus 19:1-2, 9-18",
+      "second": "Philippians 1:1-11"
+    },
+    "ep": {
+      "first": "Deuteronomy 10:12-22",
+      "second": "Matthew 27:11-26"
+    }
+  },
+  "trinity24Tuesday": {
+    "mp": {
+      "first": "Leviticus 19:26-37",
+      "second": "Philippians 1:12-26"
+    },
+    "ep": {
+      "first": "Deuteronomy 13:1-11",
+      "second": "Matthew 27:27-44"
+    }
+  },
+  "trinity24Wednesday": {
+    "mp": {
+      "first": "Leviticus 20:1-8",
+      "second": "Philippians 1:27-30; Philippians 2:1-18"
+    },
+    "ep": {
+      "first": "Deuteronomy 15:7-15",
+      "second": "Matthew 27:45-56"
+    }
+  },
+  "trinity24Thursday": {
+    "mp": {
+      "first": "Leviticus 25:23-31",
+      "second": "Philippians 2:19-30"
+    },
+    "ep": {
+      "first": "Deuteronomy 17:14-20",
+      "second": "Matthew 27:57-66"
+    }
+  },
+  "trinity24Friday": {
+    "mp": {
+      "first": "Leviticus 26:1-13",
+      "second": "Philippians 3"
+    },
+    "ep": {
+      "first": "Deuteronomy 18:15-22",
+      "second": "Matthew 28:1-10"
+    }
+  },
+  "trinity24Saturday": {
+    "mp": {
+      "first": "Leviticus 26:27-42",
+      "second": "Philippians 4"
+    },
+    "ep": {
+      "first": "Deuteronomy 19:11-21",
+      "second": "Matthew 28:11-20"
+    }
+  },
+  "beforeAdvent3Sunday": {
+    "mp": {
       "first": "Ruth 1:1-17",
       "second": "Colossians 3:5-11"
     },
@@ -3699,7 +3839,7 @@
       "second": "Matthew 13:36-52"
     }
   },
-  "trinity23Monday": {
+  "beforeAdvent3Monday": {
     "mp": {
       "first": "Obadiah 1-9",
       "second": "1 Peter 1:1-12"
@@ -3709,7 +3849,7 @@
       "second": "1 Thessalonians 1"
     }
   },
-  "trinity23Tuesday": {
+  "beforeAdvent3Tuesday": {
     "mp": {
       "first": "Obadiah 10-21",
       "second": "1 Peter 1:13-25"
@@ -3719,7 +3859,7 @@
       "second": "1 Thessalonians 2:1-16"
     }
   },
-  "trinity23Wednesday": {
+  "beforeAdvent3Wednesday": {
     "mp": {
       "first": "Malachi 1:6-11",
       "second": "1 Peter 2:1-10"
@@ -3729,7 +3869,7 @@
       "second": "1 Thessalonians 2:17-20; 1 Thessalonians 3:1-13"
     }
   },
-  "trinity23Thursday": {
+  "beforeAdvent3Thursday": {
     "mp": {
       "first": "Malachi 2:1-10",
       "second": "1 Peter 2:11-17"
@@ -3739,7 +3879,7 @@
       "second": "1 Thessalonians 4:1-12"
     }
   },
-  "trinity23Friday": {
+  "beforeAdvent3Friday": {
     "mp": {
       "first": "Malachi 3:1-15",
       "second": "1 Peter 2:18-25"
@@ -3749,7 +3889,7 @@
       "second": "1 Thessalonians 4:13-18"
     }
   },
-  "trinity23Saturday": {
+  "beforeAdvent3Saturday": {
     "mp": {
       "first": "Malachi 3:16-18; Malachi 4:1-6",
       "second": "1 Peter 3:1-12"
@@ -3759,7 +3899,7 @@
       "second": "1 Thessalonians 5:1-11"
     }
   },
-  "trinity24Sunday": {
+  "beforeAdvent2Sunday": {
     "mp": {
       "first": "Isaiah 2:6-19",
       "second": "Matthew 25:14-29"
@@ -3769,7 +3909,7 @@
       "second": "Luke 17:20-37"
     }
   },
-  "trinity24Monday": {
+  "beforeAdvent2Monday": {
     "mp": {
       "first": "Lamentations 1:1-6",
       "second": "1 Peter 3:13-22"
@@ -3779,7 +3919,7 @@
       "second": "1 Thessalonians 5:12-28"
     }
   },
-  "trinity24Tuesday": {
+  "beforeAdvent2Tuesday": {
     "mp": {
       "first": "Lamentations 1:15-22",
       "second": "1 Peter 4:1-6"
@@ -3789,7 +3929,7 @@
       "second": "2 Thessalonians 1"
     }
   },
-  "trinity24Wednesday": {
+  "beforeAdvent2Wednesday": {
     "mp": {
       "first": "Lamentations 2:1-10",
       "second": "1 Peter 4:7-11"
@@ -3799,7 +3939,7 @@
       "second": "2 Thessalonians 2:1-12"
     }
   },
-  "trinity24Thursday": {
+  "beforeAdvent2Thursday": {
     "mp": {
       "first": "Lamentations 4:1-6, 9",
       "second": "1 Peter 4:12-19"
@@ -3809,7 +3949,7 @@
       "second": "2 Thessalonians 2:13-17; 2 Thessalonians 3:1-5"
     }
   },
-  "trinity24Friday": {
+  "beforeAdvent2Friday": {
     "mp": {
       "first": "Lamentations 4:11-20",
       "second": "1 Peter 5:1-7"
@@ -3819,7 +3959,7 @@
       "second": "2 Thessalonians 3:6-18"
     }
   },
-  "trinity24Saturday": {
+  "beforeAdvent2Saturday": {
     "mp": {
       "first": "Lamentations 5",
       "second": "1 Peter 5:8-14"
@@ -3829,7 +3969,7 @@
       "second": "Jude 1"
     }
   },
-  "trinity25Sunday": {
+  "beforeAdvent1Sunday": {
     "mp": {
       "first": "Jeremiah 4:23-31",
       "second": "Matthew 25:31-46"
@@ -3839,7 +3979,7 @@
       "second": "Hebrews 13:1-21"
     }
   },
-  "trinity25Monday": {
+  "beforeAdvent1Monday": {
     "mp": {
       "first": "Joel 1:13-20",
       "second": "2 Peter 1:1-11"
@@ -3849,7 +3989,7 @@
       "second": "Revelation 1:1-8"
     }
   },
-  "trinity25Tuesday": {
+  "beforeAdvent1Tuesday": {
     "mp": {
       "first": "Joel 2:1-11",
       "second": "2 Peter 1:12-21"
@@ -3859,7 +3999,7 @@
       "second": "Revelation 1:9-20"
     }
   },
-  "trinity25Wednesday": {
+  "beforeAdvent1Wednesday": {
     "mp": {
       "first": "Joel 2:12-19",
       "second": "2 Peter 2:1-10"
@@ -3869,7 +4009,7 @@
       "second": "Revelation 2:1-11"
     }
   },
-  "trinity25Thursday": {
+  "beforeAdvent1Thursday": {
     "mp": {
       "first": "Joel 2:21-32",
       "second": "2 Peter 2:10-22"
@@ -3879,7 +4019,7 @@
       "second": "Revelation 2:12-17"
     }
   },
-  "trinity25Friday": {
+  "beforeAdvent1Friday": {
     "mp": {
       "first": "Joel 3:1-8",
       "second": "2 Peter 3:1-10"
@@ -3889,7 +4029,7 @@
       "second": "Revelation 3:1-6"
     }
   },
-  "trinity25Saturday": {
+  "beforeAdvent1Saturday": {
     "mp": {
       "first": "Joel 3:9-17",
       "second": "2 Peter 3:11-18"

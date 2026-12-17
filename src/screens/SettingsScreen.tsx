@@ -348,6 +348,7 @@ export function SettingsScreen() {
     shorterForm, setShorterForm,
     shorterFormPsalms, setShorterFormPsalms,
     catholicFeasts, setCatholicFeasts,
+    archaicSpelling, setArchaicSpelling,
     pinkMode, setPinkMode,
     darkMode, setDarkMode,
     fontSize, setFontSize,
@@ -584,6 +585,20 @@ export function SettingsScreen() {
           {catholicFeasts
             ? 'Saints and feasts from the Catholic kalendar will be added, with a collect where that observance has one of its own.'
             : 'The office will be said without the additional Catholic feasts.'}
+        </Text>
+      </View>
+
+      {/* ── Archaic Spelling ──────────────────────────────────────────────── */}
+      <View style={sectionStyle}>
+        <SettingRow
+          label="Use Archaic Spelling"
+          value={archaicSpelling}
+          onToggle={() => setArchaicSpelling(!archaicSpelling)}
+        />
+        <Text style={{ fontFamily: Typography.serifItalic, fontSize: sizes.rubric, color: colors.inkLight }}>
+          {archaicSpelling
+            ? 'The older spellings of the 1662 Prayer Book will be used, as Catholick, Apostolick, and musick.'
+            : 'The spellings of the 1928 Prayer Book will be used, as Catholic, Apostolic, and music.'}
         </Text>
       </View>
 

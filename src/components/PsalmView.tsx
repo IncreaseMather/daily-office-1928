@@ -2,7 +2,7 @@ import React from 'react';
 import { View, Text } from 'react-native';
 import { Typography } from '../theme';
 import { useTheme } from '../context/SettingsContext';
-import { Divider } from './OfficeSection';
+import { Divider, useLiturgicalSpelling } from './OfficeSection';
 import { decodeHtml } from '../utils/decodeHtml';
 
 interface PsalmEntry {
@@ -16,6 +16,7 @@ const GLORIA = 'GLORY be to the Father, and to the Son, * and to the Holy Ghost;
 
 export function PsalmView({ entry, showGloria = true }: { entry: PsalmEntry; showGloria?: boolean }) {
   const { colors, sizes, lineHeights } = useTheme();
+  const spell = useLiturgicalSpelling();
   return (
     <View style={{ marginBottom: 4 }}>
       <Text style={{
@@ -31,7 +32,7 @@ export function PsalmView({ entry, showGloria = true }: { entry: PsalmEntry; sho
           fontSize: sizes.rubric,
           color: colors.rubric,
           marginBottom: 10,
-        }}>{decodeHtml(entry.subtitle)}</Text>
+        }}>{spell(decodeHtml(entry.subtitle))}</Text>
       ) : null}
       <Text style={{
         fontFamily: Typography.serif,
@@ -39,7 +40,7 @@ export function PsalmView({ entry, showGloria = true }: { entry: PsalmEntry; sho
         lineHeight: lineHeights.body,
         color: colors.ink,
         marginBottom: 6,
-      }}>{entry.text}</Text>
+      }}>{spell(entry.text)}</Text>
       {showGloria ? (
         <Text style={{
           fontFamily: Typography.serifItalic,
@@ -47,7 +48,7 @@ export function PsalmView({ entry, showGloria = true }: { entry: PsalmEntry; sho
           lineHeight: lineHeights.body,
           color: colors.ink,
           marginTop: 4,
-        }}>{GLORIA}</Text>
+        }}>{spell(GLORIA)}</Text>
       ) : null}
       <Divider />
     </View>

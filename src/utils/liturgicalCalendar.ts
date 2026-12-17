@@ -43,6 +43,11 @@ function daysFromEasterFor(date: Date): number {
   return Math.round((dateOnly.getTime() - getEaster(year).getTime()) / 86400000);
 }
 
+/** Integer days from Easter Sunday of the date's own year (negative before Easter). */
+export function daysFromEaster(date: Date): number {
+  return daysFromEasterFor(date);
+}
+
 // ─── Holy day detectors ────────────────────────────────────────────────────
 
 export function isEasterDay(date: Date): boolean {
@@ -93,11 +98,13 @@ export function isLentSunday(date: Date): boolean {
 // ─── Canticle appointment helpers ─────────────────────────────────────────
 
 /**
- * On Easter Day the Easter Anthems (Pascha nostrum) replace the Venite.
- * 1928 American BCP, Morning Prayer rubric.
+ * The Easter Anthems (Pascha nostrum) replace the Venite on Easter Day, and
+ * "may be said throughout the Octave" (1928 American BCP, Easter Day rubric):
+ * Easter Day through Low Sunday.
  */
 export function useEasterAnthems(date: Date): boolean {
-  return isEasterDay(date);
+  const d = daysFromEasterFor(date);
+  return d >= 0 && d <= 7;
 }
 
 /**
@@ -355,7 +362,8 @@ export type ProperCollectKey =
   // Advent
   | 'advent1' | 'advent2' | 'advent3' | 'advent4'
   // Christmas
-  | 'christmasDay' | 'christmasEve' | 'sundayAfterChristmas' | 'circumcision'
+  | 'christmasDay' | 'christmasEve' | 'sundayAfterChristmas' | 'secondSundayAfterChristmas'
+  | 'circumcision'
   // Epiphany
   | 'epiphany' | 'epiphany1' | 'epiphany2' | 'epiphany3' | 'epiphany4' | 'epiphany5' | 'epiphany6'
   // Pre-Lent
@@ -363,7 +371,7 @@ export type ProperCollectKey =
   // Lent & Holy Week
   | 'ashWednesday' | 'lent1' | 'lent2' | 'lent3' | 'lent4' | 'lent5'
   | 'palmSunday' | 'holyMonday' | 'holyTuesday' | 'holyWednesday'
-  | 'maundyThursday' | 'goodFriday' | 'holySaturday'
+  | 'maundyThursday' | 'goodFriday' | 'goodFriday2' | 'goodFriday3' | 'holySaturday'
   // Easter & Ascension
   | 'easterDay' | 'easter1' | 'easter2' | 'easter3' | 'easter4' | 'easter5'
   | 'rogationDays'
@@ -416,18 +424,69 @@ const FIXED_FEAST_COLLECT_KEYS: Record<string, ProperCollectKey> = {
   '12-28': 'holyInnocents',
 };
 
+const DAY_MS  = 86400000;
+const WEEK_MS = 7 * DAY_MS;
+
+function _addDays(date: Date, n: number): Date {
+  return new Date(date.getFullYear(), date.getMonth(), date.getDate() + n);
+}
+function _monthDay(date: Date): string {
+  return `${date.getMonth() + 1}-${date.getDate()}`;
+}
+function _prevSunday(date: Date): Date {
+  return _addDays(date, -date.getDay());
+}
+
+// ─── Trinitytide ───────────────────────────────────────────────────────────
+
+/** The number of Sundays after Trinity in the given year (22–27). */
+export function sundaysAfterTrinity(year: number): number {
+  const trinity = _addDays(getEaster(year), 56);
+  return Math.round((getAdventStart(year).getTime() - trinity.getTime()) / WEEK_MS) - 1;
+}
+
+/**
+ * The collect for the nth Sunday after Trinity, following the 1928 rubric after
+ * the Twenty-fourth Sunday after Trinity: "If in any year there be twenty-six
+ * Sundays after Trinity, the service for the Sixth Sunday after the Epiphany
+ * shall be used on the Twenty-fifth Sunday. If there be twenty-seven, the
+ * service for the Sixth Sunday after the Epiphany shall be used on the
+ * Twenty-sixth, and the service for the Fifth Sunday after the Epiphany on the
+ * Twenty-fifth. If there be fewer than twenty-five Sundays, the overplus shall
+ * be omitted."
+ */
+function _trinitySundayCollect(n: number, total: number): ProperCollectKey {
+  if (n <= 24) return `trinity${n}` as ProperCollectKey;
+  if (n === total) return 'trinity25';
+  if (total === 26) return 'epiphany6';
+  return n === 25 ? 'epiphany5' : 'epiphany6'; // 27 Sundays
+}
+
+/**
+ * The lectionary week for the kth Sunday after Trinity. The "Sunday next
+ * before Advent" week always falls on the last Sunday. The "Second" and
+ * "Third Sunday before Advent" weeks fill in only when there are 26 or 27
+ * Sundays after Trinity. In shorter years the highest-numbered Trinity weeks
+ * are dropped.
+ */
+function _trinityLessonWeek(k: number, total: number): string {
+  if (k >= total) return 'beforeAdvent1';
+  if (total === 27 && k === 25) return 'beforeAdvent3';
+  if (total >= 26 && k === total - 1) return 'beforeAdvent2';
+  return `trinity${Math.min(k, 24)}`;
+}
+
 // ─── Sunday collect key helper ─────────────────────────────────────────────
 
 /**
- * Given a date that is a Sunday (and is not already matched by a moveable or
- * fixed feast in the outer function), returns the seasonal Sunday collect key.
+ * Given a date that is a Sunday, returns the seasonal Sunday collect key,
+ * ignoring any fixed feast that falls on it.
  */
 function getSundayCollectKey(sunday: Date): ProperCollectKey | null {
   const dfe  = daysFromEasterFor(sunday);
   const month = sunday.getMonth() + 1;
   const day   = sunday.getDate();
   const year  = sunday.getFullYear();
-  const MS_WEEK = 7 * 86400000;
 
   // Pre-Lent Sundays
   if (dfe === -63) return 'septuagesima';
@@ -440,28 +499,36 @@ function getSundayCollectKey(sunday: Date): ProperCollectKey | null {
   if (dfe === -28) return 'lent3';
   if (dfe === -21) return 'lent4';
   if (dfe === -14) return 'lent5';
+  if (dfe === -7)  return 'palmSunday';
 
-  // Sundays after Easter (dfe 7–35) and Sunday after Ascension (dfe 42)
+  // Easter Day, Sundays after Easter (dfe 7–35) and Sunday after Ascension (dfe 42)
+  if (dfe ===  0) return 'easterDay';
   if (dfe ===  7) return 'easter1';
   if (dfe === 14) return 'easter2';
   if (dfe === 21) return 'easter3';
   if (dfe === 28) return 'easter4';
   if (dfe === 35) return 'easter5';
   if (dfe === 42) return 'sundayAfterAscension';
+  if (dfe === 49) return 'whitsunday';
+  if (dfe === 56) return 'trinitySunday';
 
   // ── Advent (must be checked before Trinity to handle late-Nov Advent 1) ──
   for (const y of [year, year - 1]) {
     const adventStart = getAdventStart(y);
-    const n = Math.round((sunday.getTime() - adventStart.getTime()) / MS_WEEK);
+    const n = Math.round((sunday.getTime() - adventStart.getTime()) / WEEK_MS);
     if (n >= 0 && n <= 3) return `advent${n + 1}` as ProperCollectKey;
   }
 
   // ── Christmas & Epiphany season ──────────────────────────────────────────
   if (month === 12 && day === 25) return 'christmasDay';
 
-  // Sunday after Christmas (any Sunday Dec 26 – Jan 5)
+  // First Sunday on or after Dec 26 = Sunday after Christmas; a second one
+  // before Jan 6 = Second Sunday after Christmas.
   if ((month === 12 && day >= 26) || (month === 1 && day <= 5)) {
-    return 'sundayAfterChristmas';
+    const xmasYear = month === 1 ? year - 1 : year;
+    const dec26 = new Date(xmasYear, 11, 26);
+    const firstSun = _addDays(dec26, (7 - dec26.getDay()) % 7);
+    return sunday.getTime() === firstSun.getTime() ? 'sundayAfterChristmas' : 'secondSundayAfterChristmas';
   }
 
   // Epiphany (Jan 6 falling on a Sunday — feast takes priority as Sunday collect too)
@@ -474,7 +541,7 @@ function getSundayCollectKey(sunday: Date): ProperCollectKey | null {
     // First Sunday strictly after Jan 6
     const daysToEpiphany1 = jan6dow === 0 ? 7 : 7 - jan6dow;
     const epiphany1 = new Date(year, 0, 6 + daysToEpiphany1);
-    const n = Math.round((sunday.getTime() - epiphany1.getTime()) / MS_WEEK) + 1;
+    const n = Math.round((sunday.getTime() - epiphany1.getTime()) / WEEK_MS) + 1;
     if (n >= 1 && n <= 6) return `epiphany${n}` as ProperCollectKey;
     if (n > 6) return 'epiphany6'; // reuse 6th for extras
   }
@@ -482,178 +549,262 @@ function getSundayCollectKey(sunday: Date): ProperCollectKey | null {
   // ── Sundays after Trinity (Advent already checked above) ─────────────────
   if (dfe >= 63) {
     const n = Math.round((dfe - 56) / 7); // 1 = Trinity 1, 2 = Trinity 2, …
-    if (n >= 1 && n <= 25) return `trinity${n}` as ProperCollectKey;
-    return 'trinity25'; // reuse last collect for any extras
+    return _trinitySundayCollect(n, sundaysAfterTrinity(year));
   }
 
   return null;
 }
 
+// ─── Privileged days and transferred holy days ─────────────────────────────
+
 /**
- * Returns the key for the proper collect for the given date, covering all
- * Sundays, principal feasts, holy days, and weekday fallback to the most
- * recent Sunday's collect.
- *
- * Priority order:
- *  1. Moveable Holy Week / Easter / Ascension / Pentecost exact days
- *  2. Fixed feasts and national observances
- *  3. Named Sunday in season (if date is a Sunday)
- *  4. Weekday fallback: most recent Sunday's collect
+ * Days whose own service displaces a fixed holy day falling on them: Ash
+ * Wednesday, Holy Week, Easter Day through Low Sunday, Ascension Day,
+ * Whitsunday with its Monday and Tuesday, and Trinity Sunday. The holy day is
+ * then kept on the first free weekday after (see getTransferredHolyDays).
  */
-export function getProperCollectKey(date: Date): ProperCollectKey | null {
-  const dfe  = daysFromEasterFor(date);
-  const month = date.getMonth() + 1;
-  const day   = date.getDate();
-  const year  = date.getFullYear();
-  const dow   = date.getDay(); // 0 = Sunday
+export function isPrivilegedDay(date: Date): boolean {
+  const d = daysFromEasterFor(date);
+  return d === -46 || (d >= -7 && d <= 7) || d === 39 || d === 49 || d === 50 || d === 51 || d === 56;
+}
 
-  // ── 1. Moveable feasts (exact Easter-relative days) ──────────────────────
-  if (dfe === -46) return 'ashWednesday';
-  if (dfe === -7)  return 'palmSunday';
-  if (dfe === -6)  return 'holyMonday';
-  if (dfe === -5)  return 'holyTuesday';
-  if (dfe === -4)  return 'holyWednesday';
-  if (dfe === -3)  return 'maundyThursday';
-  if (dfe === -2)  return 'goodFriday';
-  if (dfe === -1)  return 'holySaturday';
-  if (dfe >= 0  && dfe <= 6)  return 'easterDay';   // Easter Day through Easter Saturday
-  if (dfe >= 36 && dfe <= 38) return 'rogationDays'; // Rogation Mon–Wed
-  if (dfe === 39)             return 'ascensionDay'; // Ascension Day (Thursday)
-  if (dfe >= 40 && dfe <= 41) return 'ascensionDay'; // Fri–Sat after Ascension
-  // dfe 42 = Sunday after Ascension — falls through to Sunday / seasonal checks
-  if (dfe >= 43 && dfe <= 48) return 'ascensionDay'; // Mon–Sat before Whitsunday
-  if (dfe === 49)             return 'whitsunday';
-  if (dfe === 50)             return 'whitMonday';
-  if (dfe === 51)             return 'whitTuesday';
-  if (dfe >= 52 && dfe <= 55) return 'whitsunday';  // Ember Wed/Thu/Fri/Sat: primary = Whitsunday
-  if (dfe === 56)             return 'trinitySunday';
-  if (dfe >= 57 && dfe <= 62) return 'trinitySunday'; // Trinity week weekdays
+interface TransferredHolyDay { key: ProperCollectKey; originalMonthDay: string }
+const _transferCache = new Map<number, Map<string, TransferredHolyDay>>();
 
-  // ── 2. Fixed feasts (take priority over weekday Sunday-fallback) ──────────
-  const fixedKey = FIXED_FEAST_COLLECT_KEYS[`${month}-${day}`];
-  if (fixedKey) return fixedKey;
+/**
+ * Holy days displaced by a privileged day in the given year, keyed by the
+ * month-day they are kept on instead: the first following day that is not a
+ * Sunday, not privileged, and not already a holy day.
+ */
+function getTransferredHolyDays(year: number): Map<string, TransferredHolyDay> {
+  const cached = _transferCache.get(year);
+  if (cached) return cached;
+  const result = new Map<string, TransferredHolyDay>();
+  const isHolyDay = (md: string) => md !== '12-24' && md in FIXED_FEAST_COLLECT_KEYS;
+  const displaced = Object.entries(FIXED_FEAST_COLLECT_KEYS)
+    .filter(([md]) => isHolyDay(md))
+    .map(([md, key]) => {
+      const [m, d] = md.split('-').map(Number);
+      return { md, key, date: new Date(year, m - 1, d) };
+    })
+    .filter(f => isPrivilegedDay(f.date))
+    .sort((a, b) => a.date.getTime() - b.date.getTime());
+  for (const f of displaced) {
+    let t = _addDays(f.date, 1);
+    while (t.getDay() === 0 || isPrivilegedDay(t) || isHolyDay(_monthDay(t)) || result.has(_monthDay(t))) {
+      t = _addDays(t, 1);
+    }
+    result.set(_monthDay(t), { key: f.key, originalMonthDay: f.md });
+  }
+  _transferCache.set(year, result);
+  return result;
+}
 
-  // Thanksgiving Day (4th Thursday of November)
-  const thanksgiving = getThanksgivingDay(year);
-  if (month === 11 && day === thanksgiving.getDate()) return 'thanksgivingDay';
-
-  // ── 3. Named Sunday in season ─────────────────────────────────────────────
-  if (dow === 0) return getSundayCollectKey(date);
-
-  // ── 4. Weekday: fall back to most recent Sunday's collect ─────────────────
-  const prevSunday = new Date(year, date.getMonth(), day - dow);
-  return getProperCollectKey(prevSunday); // safe: prevSunday is always a Sunday (dow === 0)
+export interface ObservedHolyDay {
+  key: ProperCollectKey;
+  /** Month-day of the feast in the calendar (differs from the date when transferred). */
+  monthDay: string;
+  transferred: boolean;
 }
 
 /**
- * Returns all collect keys appointed for the given date, in order.
- *
- * Rules (1928 BCP):
- *  - Moveable principal feasts / Holy Week days → single collect
- *  - Fixed feasts (saints' days, etc.) → [feast collect, week's Sunday collect]
- *    so that both are read; if the feast IS on a Sunday the week collect is its
- *    own proper Sunday collect (which may differ from the feast collect).
- *  - National observances (Independence Day, Thanksgiving) → single collect
- *  - Ordinary Sundays → single collect
- *  - Ordinary weekdays → single collect (preceding Sunday's)
+ * The fixed holy day or national observance kept on this date, if any:
+ * a fixed feast not displaced by a privileged day, a feast transferred to
+ * this date, or Thanksgiving Day.
  */
-export function getProperCollectKeys(date: Date): ProperCollectKey[] {
-  const dfe  = daysFromEasterFor(date);
+export function getObservedHolyDay(date: Date): ObservedHolyDay | null {
+  if (isPrivilegedDay(date)) return null;
+  const md = _monthDay(date);
+  const moved = getTransferredHolyDays(date.getFullYear()).get(md);
+  if (moved) return { key: moved.key, monthDay: moved.originalMonthDay, transferred: true };
+  const key = FIXED_FEAST_COLLECT_KEYS[md];
+  if (key) return { key, monthDay: md, transferred: false };
+  if (isThanksgivingDay(date)) return { key: 'thanksgivingDay', monthDay: md, transferred: false };
+  return null;
+}
+
+// ─── Collects of the day ───────────────────────────────────────────────────
+
+export interface CollectEntry {
+  key: ProperCollectKey;
+  /** Rubric to show before a collect that is said beyond its own day. */
+  rubric?: string;
+}
+
+const COLLECT_RUBRICS = {
+  advent1:   'The Collect for the First Sunday in Advent, which is to be repeated every day, with the other Collects in Advent, until Christmas Day.',
+  christmas: 'The Collect for Christmas Day, which is to be said daily throughout the Octave.',
+  epiphany:  'The Collect for the Epiphany, which is to be said daily throughout the Octave.',
+  lent:      'The Collect for Ash Wednesday, which is to be said every day in Lent, after the Collect appointed for the day, until Palm Sunday.',
+  palm:      'The Collect for the Sunday next before Easter, which is to be said every day, after the Collect appointed for the day, until Good Friday.',
+  ascension: 'The Collect for Ascension Day, which is to be said daily throughout the Octave.',
+} as const;
+
+/** Collects whose text is the same, so only one of them is said. */
+const SAME_COLLECT: Partial<Record<ProperCollectKey, ProperCollectKey>> = {
+  sundayAfterChristmas: 'christmasDay',
+};
+
+function _isEmberDay(date: Date): boolean {
+  const dfe = daysFromEasterFor(date);
+  if (dfe === -39 || dfe === -37 || dfe === -36) return true; // Lent
+  if (dfe === 52 || dfe === 54 || dfe === 55) return true;    // Whitsun week
+  const month = date.getMonth() + 1;
+  const day = date.getDate();
+  const year = date.getFullYear();
+  for (const [m, after] of [[9, 14], [12, 13]] as const) {
+    if (month !== m) continue;
+    for (const dow of [3, 5, 6]) {
+      if (day === nextDayOfWeekAfter(year, m, after, dow).getDate()) return true;
+    }
+  }
+  return false;
+}
+
+/** True from Advent Sunday through Christmas Eve. */
+function _isInAdvent(date: Date): boolean {
+  const year = date.getFullYear();
+  const t = new Date(year, date.getMonth(), date.getDate()).getTime();
+  return t >= getAdventStart(year).getTime() && t <= new Date(year, 11, 24).getTime();
+}
+
+/** The collects for a privileged day, or null. */
+function _privilegedCollects(date: Date): CollectEntry[] | null {
+  const dfe = daysFromEasterFor(date);
+  switch (dfe) {
+    case -46: return [{ key: 'ashWednesday' }];
+    case -7:  return [{ key: 'palmSunday' }];
+    case -6:  return [{ key: 'holyMonday' },     { key: 'palmSunday', rubric: COLLECT_RUBRICS.palm }];
+    case -5:  return [{ key: 'holyTuesday' },    { key: 'palmSunday', rubric: COLLECT_RUBRICS.palm }];
+    case -4:  return [{ key: 'holyWednesday' },  { key: 'palmSunday', rubric: COLLECT_RUBRICS.palm }];
+    case -3:  return [{ key: 'maundyThursday' }, { key: 'palmSunday', rubric: COLLECT_RUBRICS.palm }];
+    case -2:  return [{ key: 'goodFriday' }, { key: 'goodFriday2' }, { key: 'goodFriday3' }];
+    case -1:  return [{ key: 'holySaturday' }];
+    case 7:   return [{ key: 'easter1' }];
+    case 39:  return [{ key: 'ascensionDay' }];
+    case 49:  return [{ key: 'whitsunday' }];
+    case 50:  return [{ key: 'whitMonday' }];
+    case 51:  return [{ key: 'whitTuesday' }];
+    case 56:  return [{ key: 'trinitySunday' }];
+  }
+  // "This Collect is to be said daily throughout Easter Week."
+  if (dfe >= 0 && dfe <= 6) return [{ key: 'easterDay' }];
+  return null;
+}
+
+/**
+ * The Collect of the Day for an ordinary (non-privileged) date, ignoring any
+ * holy day: a Sunday's own collect, or on a weekday the collect that serves
+ * from the preceding Sunday or feast.
+ */
+function _dayCollectKeys(date: Date): ProperCollectKey[] {
+  const dfe   = daysFromEasterFor(date);
   const month = date.getMonth() + 1;
   const day   = date.getDate();
-  const year  = date.getFullYear();
-  const dow   = date.getDay();
 
-  // ── 1. Moveable feasts ────────────────────────────────────────────────────
-  if (dfe === -46) return ['ashWednesday'];
-  if (dfe === -7)  return ['palmSunday'];
-  if (dfe === -6)  return ['holyMonday'];
-  if (dfe === -5)  return ['holyTuesday'];
-  if (dfe === -4)  return ['holyWednesday'];
-  if (dfe === -3)  return ['maundyThursday'];
-  if (dfe === -2)  return ['goodFriday'];
-  if (dfe === -1)  return ['holySaturday'];
-  if (dfe >= 0  && dfe <= 6)  return ['easterDay'];
-  if (dfe >= 36 && dfe <= 38) return ['rogationDays']; // Rogation Mon–Wed
-  if (dfe === 39)             return ['ascensionDay'];
-  if (dfe >= 40 && dfe <= 41) return ['ascensionDay']; // Fri–Sat after Ascension
-  if (dfe === 42)             return ['sundayAfterAscension', 'ascensionDay']; // Sunday after Ascension: both collects
-  if (dfe >= 43 && dfe <= 48) return ['ascensionDay']; // Mon–Sat before Whitsunday
-  if (dfe === 49)             return ['whitsunday'];
-  if (dfe === 50)             return ['whitMonday'];
-  if (dfe === 51)             return ['whitTuesday'];
-  if (dfe === 52)             return ['whitsunday', 'emberDays']; // Ember Wednesday
-  if (dfe === 53)             return ['whitsunday'];               // Thursday
-  if (dfe === 54)             return ['whitsunday', 'emberDays']; // Ember Friday
-  if (dfe === 55)             return ['whitsunday', 'emberDays']; // Ember Saturday
-  if (dfe === 56)             return ['trinitySunday'];
-  if (dfe >= 57 && dfe <= 62) return ['trinitySunday']; // Trinity week weekdays
-
-  // ── 2. Fixed feasts → feast collect + week Sunday collect ─────────────────
-  const fixedKey = FIXED_FEAST_COLLECT_KEYS[`${month}-${day}`];
-  if (fixedKey) {
-    const sundayDate = dow === 0 ? date : new Date(year, date.getMonth(), day - dow);
-    const weekKey = getSundayCollectKey(sundayDate);
-    if (weekKey && weekKey !== fixedKey) return [fixedKey, weekKey];
-    return [fixedKey];
-  }
-
-  // ── 3. National observances (single collect) ──────────────────────────────
-  const thanksgiving = getThanksgivingDay(year);
-  if (month === 11 && day === thanksgiving.getDate()) return ['thanksgivingDay'];
-
-  // ── 4. Named Sunday ───────────────────────────────────────────────────────
-  if (dow === 0) {
+  if (date.getDay() === 0) {
     const k = getSundayCollectKey(date);
     return k ? [k] : [];
   }
+  // Ash Wednesday: "The same Collect, Epistle, and Gospel shall serve for
+  // every day after, unto the next Sunday."
+  if (dfe >= -45 && dfe <= -43) return ['ashWednesday'];
+  if (dfe >= 1  && dfe <= 6)  return ['easterDay'];
+  if (dfe >= 40 && dfe <= 41) return ['ascensionDay'];
+  if (dfe >= 43 && dfe <= 48) return ['sundayAfterAscension'];
+  if (dfe >= 52 && dfe <= 55) return ['whitsunday'];
+  if (dfe >= 57 && dfe <= 62) return ['trinitySunday'];
 
-  // ── 5. Computed Ember Days — preceding Sunday collect + Ember Days collect ──
-  // Lent Ember Days: Wed/Fri/Sat of the week after the 1st Sunday in Lent (dfe -39, -37, -36)
-  if (dfe === -39 || dfe === -37 || dfe === -36) {
-    const prevSunday = new Date(year, date.getMonth(), day - dow);
-    const sundayKey = getSundayCollectKey(prevSunday);
-    return sundayKey ? [sundayKey, 'emberDays'] : ['emberDays'];
-  }
-  // September Ember Days: Wed/Fri/Sat after Holy Cross Day (Sep 14)
-  if (month === 9 && day >= 15 && day <= 21) {
-    if (day === nextDayOfWeekAfter(year, 9, 14, 3).getDate() ||
-        day === nextDayOfWeekAfter(year, 9, 14, 5).getDate() ||
-        day === nextDayOfWeekAfter(year, 9, 14, 6).getDate()) {
-      const prevSunday = new Date(year, date.getMonth(), day - dow);
-      const sundayKey = getSundayCollectKey(prevSunday);
-      return sundayKey ? [sundayKey, 'emberDays'] : ['emberDays'];
+  const prev = _prevSunday(date);
+
+  // Christmas to Epiphany: until the Sunday after Christmas, the Christmas
+  // collect serves; after it, that Sunday's (or the Second Sunday's) collect.
+  if ((month === 12 && day >= 25) || (month === 1 && day <= 5)) {
+    const xmasYear = month === 1 ? date.getFullYear() - 1 : date.getFullYear();
+    if (prev.getTime() >= new Date(xmasYear, 11, 26).getTime()) {
+      const k = getSundayCollectKey(prev);
+      return k ? [k] : [];
     }
+    return ['christmasDay'];
   }
-  // December Ember Days: Wed/Fri/Sat after Dec 13
-  if (month === 12 && day >= 14 && day <= 20) {
-    if (day === nextDayOfWeekAfter(year, 12, 13, 3).getDate() ||
-        day === nextDayOfWeekAfter(year, 12, 13, 5).getDate() ||
-        day === nextDayOfWeekAfter(year, 12, 13, 6).getDate()) {
-      const prevSunday = new Date(year, date.getMonth(), day - dow);
-      const sundayKey = getSundayCollectKey(prevSunday);
-      return sundayKey ? [sundayKey, 'emberDays'] : ['emberDays'];
-    }
+  // The Epiphany, and the weekdays after it before the First Sunday after:
+  // "The same Collect, Epistle, and Gospel shall serve for every day after,
+  // unto the next Sunday."
+  if (month === 1 && day >= 6 && day <= 12 && prev.getTime() < new Date(date.getFullYear(), 0, 6).getTime()) {
+    return ['epiphany'];
   }
 
-  // ── 6. Weekday: preceding Sunday's collect ────────────────────────────────
-  const prevSunday = new Date(year, date.getMonth(), day - dow);
-  const k = getSundayCollectKey(prevSunday);
+  const k = getSundayCollectKey(prev);
   return k ? [k] : [];
 }
 
 /**
- * Returns true when the Lent daily collect (Ash Wednesday collect) should be
- * appended after the Collect of the Day.
- *
- * Applies from the day after Ash Wednesday through the Saturday before
- * Palm Sunday (dfe –45 to –8).  Ash Wednesday itself (dfe –46) uses the
- * Ash Wednesday collect as the sole Collect of the Day — appending it again
- * would duplicate it.
+ * Returns the collects appointed for the given date, in the order they are
+ * said, following the 1928 BCP:
+ *  - Privileged days (Ash Wednesday, Holy Week, Easter Week, Ascension Day,
+ *    Whitsunday with Monday and Tuesday, Trinity Sunday) → their own collects.
+ *  - Holy days → the holy-day collect, then the Collect of the Day.
+ *  - Thanksgiving Day → its own collect.
+ *  - Otherwise → the Collect of the Day.
+ * Then, as the rubrics direct: the Ember and Rogation collects; the Advent 1
+ * collect throughout Advent; the Christmas, Epiphany and Ascension collects
+ * throughout their octaves; the Ash Wednesday collect in Lent until Palm
+ * Sunday; and the Palm Sunday collect until Good Friday.
+ */
+export function getCollectsOfTheDay(date: Date): CollectEntry[] {
+  const dfe   = daysFromEasterFor(date);
+  const month = date.getMonth() + 1;
+  const day   = date.getDate();
+  const list: CollectEntry[] = [];
+  const has = (key: ProperCollectKey) =>
+    list.some(e => e.key === key || SAME_COLLECT[e.key] === key || SAME_COLLECT[key] === e.key);
+  const add = (key: ProperCollectKey, rubric?: string) => {
+    if (!has(key)) list.push(rubric ? { key, rubric } : { key });
+  };
+
+  const privileged = _privilegedCollects(date);
+  if (privileged) {
+    privileged.forEach(e => add(e.key, e.rubric));
+  } else {
+    const holy = getObservedHolyDay(date);
+    if (holy?.key === 'thanksgivingDay') {
+      add('thanksgivingDay');
+    } else {
+      if (holy) add(holy.key);
+      _dayCollectKeys(date).forEach(k => add(k));
+    }
+  }
+
+  if (_isEmberDay(date)) add('emberDays');
+  if (dfe >= 36 && dfe <= 38) add('rogationDays');
+
+  if (_isInAdvent(date)) add('advent1', COLLECT_RUBRICS.advent1);
+  if ((month === 12 && day >= 26) || (month === 1 && day === 1)) add('christmasDay', COLLECT_RUBRICS.christmas);
+  if (month === 1 && day >= 7 && day <= 13) add('epiphany', COLLECT_RUBRICS.epiphany);
+  if (dfe >= 40 && dfe <= 46) add('ascensionDay', COLLECT_RUBRICS.ascension);
+  if (dfe >= -45 && dfe <= -8) add('ashWednesday', COLLECT_RUBRICS.lent);
+
+  return list;
+}
+
+/** The collect keys for the given date, in order (see getCollectsOfTheDay). */
+export function getProperCollectKeys(date: Date): ProperCollectKey[] {
+  return getCollectsOfTheDay(date).map(e => e.key);
+}
+
+/** The first (principal) collect key for the given date. */
+export function getProperCollectKey(date: Date): ProperCollectKey | null {
+  return getProperCollectKeys(date)[0] ?? null;
+}
+
+/**
+ * True when the Lent daily collect (Ash Wednesday collect) is said after the
+ * Collect of the Day: from the first Sunday in Lent through the Saturday
+ * before Palm Sunday, and on the days after Ash Wednesday when a holy day
+ * takes the place of the Ash Wednesday collect.
  */
 export function showLentDailyCollect(date: Date): boolean {
-  const d = daysFromEasterFor(date);
-  return d >= -45 && d <= -8;
+  return getCollectsOfTheDay(date).some(e => e.key === 'ashWednesday' && e.rubric !== undefined);
 }
 
 // ─── Feast day detection ───────────────────────────────────────────────────
@@ -669,7 +820,6 @@ const FIXED_FEASTS: Record<string, FeastDay> = {
   '1-25':  { name: 'The Conversion of Saint Paul',                 type: 'holyDay' },
   '2-2':   { name: 'The Purification of the Blessèd Virgin Mary',  type: 'holyDay' },
   '2-24':  { name: 'Saint Matthias the Apostle',                   type: 'holyDay' },
-  '3-19':  { name: 'Saint Joseph',                                 type: 'holyDay' },
   '3-25':  { name: 'The Annunciation of the Blessèd Virgin Mary',  type: 'holyDay' },
   '4-25':  { name: 'Saint Mark the Evangelist',                    type: 'holyDay' },
   '5-1':   { name: 'Saint Philip and Saint James, Apostles',       type: 'holyDay' },
@@ -791,28 +941,30 @@ function _psalmWeekKey(sunday: Date): string {
   if (m === 12 && d === 25)                          return 'christmasDay';
   if ((m === 12 && d >= 26) || (m === 1 && d <= 5)) return 'sundayAfterChristmas';
   if (m === 1  && d === 6)                           return 'epiphany';
-  // Fallback for any early-January Sunday before Epiphany1
-  if (m === 1  && d >= 1 && d <= 12)                return 'circumcision';
+  // A Sunday on Jan 7–12 is the First Sunday after the Epiphany, handled below.
 
-  // Standard seasonal Sunday key (Advent, Epiphany1-6, Pre-Lent, Lent, Trinity)
+  // Standard seasonal Sunday key (Advent, Epiphany1-6, Pre-Lent, Lent)
   const k = getSundayCollectKey(sunday);
+  if (k && k.startsWith('advent')) return k;
+
+  // Sundays after Trinity: Trinity 1–24, then the Sundays before Advent
+  if (dfe >= 63) {
+    const n = Math.round((dfe - 56) / 7);
+    return _trinityLessonWeek(n, sundaysAfterTrinity(sunday.getFullYear()));
+  }
   return k ?? 'trinity1'; // last-resort fallback
 }
 
 /**
  * Returns the feast or holy day for the given date, or null if none.
- * Moveable feasts (Easter-relative) take precedence over fixed feasts
- * when they coincide (e.g. April 25 falling on a Holy Week day).
+ * Privileged moveable days come first; a fixed holy day falling on one is
+ * kept on the first free weekday after, and is named "(transferred)" there.
  */
 export function getFeastDay(date: Date): FeastDay | null {
-  // Moveable feasts checked first
   const dfe = daysFromEasterFor(date);
   switch (dfe) {
-    case -46: return { name: 'Ash Wednesday',              type: 'holyDay' };
-    case -39: return { name: 'Ember Wednesday in Lent',   type: 'holyDay' };
-    case -37: return { name: 'Ember Friday in Lent',      type: 'holyDay' };
-    case -36: return { name: 'Ember Saturday in Lent',    type: 'holyDay' };
-    case -7:  return { name: 'Palm Sunday',               type: 'holyDay' };
+    case -46: return { name: 'Ash Wednesday',          type: 'holyDay' };
+    case -7:  return { name: 'Palm Sunday',            type: 'holyDay' };
     case -6:  return { name: 'Monday in Holy Week',    type: 'holyDay' };
     case -5:  return { name: 'Tuesday in Holy Week',   type: 'holyDay' };
     case -4:  return { name: 'Wednesday in Holy Week', type: 'holyDay' };
@@ -822,32 +974,37 @@ export function getFeastDay(date: Date): FeastDay | null {
     case 0:   return { name: 'Easter Day',             type: 'principalFeast' };
     case 1:   return { name: 'Easter Monday',          type: 'holyDay' };
     case 2:   return { name: 'Easter Tuesday',         type: 'holyDay' };
-    case 36:  return { name: 'Rogation Monday',                   type: 'holyDay' };
-    case 37:  return { name: 'Rogation Tuesday',                  type: 'holyDay' };
-    case 38:  return { name: 'Rogation Wednesday',                type: 'holyDay' };
-    case 39:  return { name: 'Ascension Day',                     type: 'principalFeast' };
-    case 49:  return { name: 'Whitsunday',                       type: 'principalFeast' };
-    case 50:  return { name: 'Whit Monday',                      type: 'holyDay' };
-    case 51:  return { name: 'Whit Tuesday',                     type: 'holyDay' };
+    case 39:  return { name: 'Ascension Day',          type: 'principalFeast' };
+    case 49:  return { name: 'Whitsunday',             type: 'principalFeast' };
+    case 50:  return { name: 'Whit Monday',            type: 'holyDay' };
+    case 51:  return { name: 'Whit Tuesday',           type: 'holyDay' };
+    case 56:  return { name: 'Trinity Sunday',         type: 'principalFeast' };
+  }
+  if (isPrivilegedDay(date)) return null; // rest of Easter Week, Low Sunday
+
+  const holy = getObservedHolyDay(date);
+  if (holy?.key === 'thanksgivingDay') return { name: 'Thanksgiving Day', type: 'nationalObservance' };
+  if (holy) {
+    const feast = FIXED_FEASTS[holy.monthDay];
+    if (feast) return holy.transferred ? { ...feast, name: `${feast.name} (transferred)` } : feast;
+  }
+
+  switch (dfe) {
+    case -39: return { name: 'Ember Wednesday in Lent',          type: 'holyDay' };
+    case -37: return { name: 'Ember Friday in Lent',             type: 'holyDay' };
+    case -36: return { name: 'Ember Saturday in Lent',           type: 'holyDay' };
+    case 36:  return { name: 'Rogation Monday',                  type: 'holyDay' };
+    case 37:  return { name: 'Rogation Tuesday',                 type: 'holyDay' };
+    case 38:  return { name: 'Rogation Wednesday',               type: 'holyDay' };
     case 52:  return { name: 'Ember Wednesday in Whitsun Week',  type: 'holyDay' };
     case 53:  return { name: 'Thursday in Whitsun Week',         type: 'holyDay' };
     case 54:  return { name: 'Ember Friday in Whitsun Week',     type: 'holyDay' };
     case 55:  return { name: 'Ember Saturday in Whitsun Week',   type: 'holyDay' };
-    case 56:  return { name: 'Trinity Sunday',                   type: 'principalFeast' };
   }
 
   const month = date.getMonth() + 1;
   const day = date.getDate();
   const year = date.getFullYear();
-
-  const fixed = FIXED_FEASTS[`${month}-${day}`];
-  if (fixed) return fixed;
-
-  // Thanksgiving Day (4th Thursday of November)
-  const thanksgiving = getThanksgivingDay(year);
-  if (month === 11 && day === thanksgiving.getDate()) {
-    return { name: 'Thanksgiving Day', type: 'nationalObservance' };
-  }
 
   // September Ember Days — Wed, Fri, Sat after September 14 (Holy Cross Day)
   if (month === 9 && day >= 15 && day <= 21) {

@@ -1,0 +1,561 @@
+{
+  "stAndrew": {
+    "eve": {
+      "psalms": [
+        "102:15-28",
+        "117"
+      ],
+      "first": "Isaiah 49:1-6",
+      "second": "1 Corinthians 4:1-16"
+    },
+    "mp": {
+      "psalms": [
+        "34"
+      ],
+      "first": "Isaiah 55:1-5",
+      "second": "John 1:35-42"
+    },
+    "ep": {
+      "psalms": [
+        "96",
+        "100"
+      ],
+      "first": "Zechariah 8:20-23",
+      "second": "John 12:20-36"
+    }
+  },
+  "stThomas": {
+    "eve": {
+      "psalms": [
+        "23",
+        "121"
+      ],
+      "first": "2 Samuel 15:17-21",
+      "second": "John 11:1-16"
+    },
+    "mp": {
+      "psalms": [
+        "27"
+      ],
+      "first": "Job 42:1-6",
+      "second": "John 14:1-7"
+    },
+    "ep": {
+      "psalms": [
+        "112",
+        "113"
+      ],
+      "first": "Isaiah 43:8-13",
+      "second": "1 Peter 1:3-9"
+    }
+  },
+  "conversionOfStPaul": {
+    "eve": {
+      "psalms": [
+        "1",
+        "19"
+      ],
+      "first": "Sirach 39:1-10",
+      "second": "Galatians 1:1-5, 11-24"
+    },
+    "mp": {
+      "psalms": [
+        "66"
+      ],
+      "first": "Isaiah 45:18-25",
+      "second": "2 Corinthians 12:1-9"
+    },
+    "ep": {
+      "psalms": [
+        "67",
+        "138"
+      ],
+      "first": "Jeremiah 1:4-10",
+      "second": "Acts 26:1-23"
+    },
+    "alternatives": [
+      {
+        "office": "eve",
+        "lesson": "second",
+        "ref": "Acts 22:1-21",
+        "when": "afterSeptuagesima"
+      }
+    ]
+  },
+  "purification": {
+    "eve": {
+      "psalms": [
+        "113",
+        "122"
+      ],
+      "first": "Exodus 13:11-16",
+      "second": "Hebrews 10:1-10"
+    },
+    "mp": {
+      "psalms": [
+        "84"
+      ],
+      "first": "1 Samuel 1:21-28",
+      "second": "Galatians 4:1-7"
+    },
+    "ep": {
+      "psalms": [
+        "48",
+        "134"
+      ],
+      "first": "Haggai 2:1-9",
+      "second": "1 John 3:1-8"
+    },
+    "alternatives": [
+      {
+        "office": "mp",
+        "lesson": "second",
+        "ref": "Romans 8:14-21",
+        "when": "afterSeptuagesima"
+      }
+    ]
+  },
+  "stMatthias": {
+    "eve": {
+      "psalms": [
+        "33"
+      ],
+      "first": "1 Samuel 16:1-13",
+      "second": "1 John 2:15-29"
+    },
+    "mp": {
+      "psalms": [
+        "15",
+        "24"
+      ],
+      "first": "1 Samuel 2:27-35",
+      "second": "Matthew 7:15-27"
+    },
+    "ep": {
+      "psalms": [
+        "145"
+      ],
+      "first": "1 Samuel 12:1-5",
+      "second": "Acts 20:17-35"
+    }
+  },
+  "annunciation": {
+    "eve": {
+      "psalms": [
+        "111",
+        "131"
+      ],
+      "first": "Genesis 3:1-15",
+      "second": "Romans 5:12-21"
+    },
+    "mp": {
+      "psalms": [
+        "8",
+        "113"
+      ],
+      "first": "Isaiah 52:7-10",
+      "second": "Hebrews 2:5-18"
+    },
+    "ep": {
+      "psalms": [
+        "36:5-12",
+        "138"
+      ],
+      "first": "1 Samuel 2:1-10",
+      "second": "Matthew 1:18-23"
+    },
+    "alternatives": [
+      {
+        "office": "mp",
+        "lesson": "second",
+        "ref": "1 John 4:7-14",
+        "when": "afterEaster"
+      }
+    ]
+  },
+  "stMark": {
+    "eve": {
+      "psalms": [
+        "67",
+        "96"
+      ],
+      "first": "Sirach 51:13-22",
+      "second": "Acts 12:25-25; Acts 13:1-3"
+    },
+    "mp": {
+      "psalms": [
+        "102:15-28"
+      ],
+      "first": "Isaiah 62:6-12",
+      "second": "Romans 15:4-13"
+    },
+    "ep": {
+      "psalms": [
+        "19",
+        "112"
+      ],
+      "first": "Sirach 2:1-11",
+      "second": "2 Timothy 4:1-11, 16-18"
+    }
+  },
+  "stPhilipAndStJames": {
+    "eve": {
+      "psalms": [
+        "119:33-48"
+      ],
+      "first": "Proverbs 4:7-18",
+      "second": "John 12:20-26"
+    },
+    "mp": {
+      "psalms": [
+        "139"
+      ],
+      "first": "Job 23:3-12",
+      "second": "John 1:43-51"
+    },
+    "ep": {
+      "psalms": [
+        "27"
+      ],
+      "first": "Isaiah 30:18-21",
+      "second": "John 17:1-8"
+    }
+  },
+  "stBarnabas": {
+    "eve": {
+      "psalms": [
+        "112",
+        "146"
+      ],
+      "first": "Sirach 31:3-11",
+      "second": "Acts 4:32-37"
+    },
+    "mp": {
+      "psalms": [
+        "1",
+        "15"
+      ],
+      "first": "Job 29:11-16",
+      "second": "Acts 9:26-31"
+    },
+    "ep": {
+      "psalms": [
+        "97",
+        "100"
+      ],
+      "first": "Isaiah 42:5-12",
+      "second": "Acts 14:8-28"
+    },
+    "alternatives": [
+      {
+        "office": "mp",
+        "lesson": "second",
+        "ref": "Luke 14:25-35",
+        "when": "trinity1Week"
+      },
+      {
+        "office": "ep",
+        "lesson": "second",
+        "ref": "Romans 10:1-15",
+        "when": "afterTrinity3"
+      }
+    ]
+  },
+  "nativityOfStJohnBaptist": {
+    "eve": {
+      "psalms": [
+        "103"
+      ],
+      "first": "Sirach 48:1-10",
+      "second": "Luke 1:5-23"
+    },
+    "mp": {
+      "psalms": [
+        "82",
+        "98"
+      ],
+      "first": "Malachi 3:1-6",
+      "second": "Matthew 3"
+    },
+    "ep": {
+      "psalms": [
+        "24",
+        "96"
+      ],
+      "first": "Malachi 4",
+      "second": "Matthew 11:2-19"
+    },
+    "alternatives": [
+      {
+        "office": "eve",
+        "lesson": "second",
+        "ref": "Matthew 21:23-27",
+        "when": "trinitySundayWeek"
+      }
+    ]
+  },
+  "stPeter": {
+    "eve": {
+      "psalms": [
+        "118"
+      ],
+      "first": "Ezekiel 3:4-11",
+      "second": "Acts 4:8-20"
+    },
+    "mp": {
+      "psalms": [
+        "22:23-32",
+        "67"
+      ],
+      "first": "Ezekiel 2:1-7",
+      "second": "Acts 11:1-18"
+    },
+    "ep": {
+      "psalms": [
+        "23",
+        "146"
+      ],
+      "first": "Ezekiel 34:11-16",
+      "second": "John 21:15-22"
+    },
+    "alternatives": [
+      {
+        "office": "mp",
+        "lesson": "second",
+        "ref": "Acts 3",
+        "when": "beforeTrinity3"
+      }
+    ]
+  },
+  "stJames": {
+    "eve": {
+      "psalms": [
+        "112",
+        "113"
+      ],
+      "first": "Exodus 3:1-15",
+      "second": "Mark 1:14-20"
+    },
+    "mp": {
+      "psalms": [
+        "34"
+      ],
+      "first": "Jeremiah 45",
+      "second": "1 Peter 1:22-25; 1 Peter 2:1-10"
+    },
+    "ep": {
+      "psalms": [
+        "33"
+      ],
+      "first": "Jeremiah 26:8-15",
+      "second": "Matthew 10:16-32"
+    }
+  },
+  "transfiguration": {
+    "eve": {
+      "psalms": [
+        "97",
+        "99"
+      ],
+      "first": "1 Kings 19:1-12",
+      "second": "2 Corinthians 4:1-6"
+    },
+    "mp": {
+      "psalms": [
+        "27"
+      ],
+      "first": "Exodus 34:29-35",
+      "second": "2 Corinthians 3"
+    },
+    "ep": {
+      "psalms": [
+        "29",
+        "93"
+      ],
+      "first": "Exodus 24:12-18",
+      "second": "Philippians 3:13-21"
+    }
+  },
+  "stBartholomew": {
+    "eve": {
+      "psalms": [
+        "1",
+        "15"
+      ],
+      "first": "Deuteronomy 18:15-19",
+      "second": "Luke 6:12-23"
+    },
+    "mp": {
+      "psalms": [
+        "91"
+      ],
+      "first": "Genesis 28:10-12, 16-17",
+      "second": "John 1:43-51"
+    },
+    "ep": {
+      "psalms": [
+        "46",
+        "102:15-28"
+      ],
+      "first": "Isaiah 66:1-2, 18-23",
+      "second": "1 Peter 5:1-11"
+    }
+  },
+  "stMatthew": {
+    "eve": {
+      "psalms": [
+        "65",
+        "117"
+      ],
+      "first": "1 Chronicles 29:9-17",
+      "second": "Romans 10:1-15"
+    },
+    "mp": {
+      "psalms": [
+        "119:1-16"
+      ],
+      "first": "1 Kings 19:15-16, 19-21",
+      "second": "Matthew 19:16-30"
+    },
+    "ep": {
+      "psalms": [
+        "19",
+        "112"
+      ],
+      "first": "Job 28:12-28",
+      "second": "1 Timothy 6:6-19"
+    }
+  },
+  "stMichaelAndAllAngels": {
+    "eve": {
+      "psalms": [
+        "148",
+        "150"
+      ],
+      "first": "Daniel 12:1-3",
+      "second": "Revelation 5"
+    },
+    "mp": {
+      "psalms": [
+        "8",
+        "91"
+      ],
+      "first": "Job 38:1-7",
+      "second": "Hebrews 1:13-14; Hebrews 2:1-10"
+    },
+    "ep": {
+      "psalms": [
+        "34"
+      ],
+      "first": "2 Kings 6:8-17",
+      "second": "Acts 12:1-11"
+    }
+  },
+  "stLuke": {
+    "eve": {
+      "psalms": [
+        "103"
+      ],
+      "first": "Ezekiel 47:1-2, 6-8, 12",
+      "second": "Luke 1:1-4"
+    },
+    "mp": {
+      "psalms": [
+        "67",
+        "96"
+      ],
+      "first": "Isaiah 52:7-10",
+      "second": "Acts 1:1-8"
+    },
+    "ep": {
+      "psalms": [
+        "147"
+      ],
+      "first": "Sirach 38:1-14",
+      "second": "Colossians 4:2-18"
+    }
+  },
+  "stSimonAndStJude": {
+    "eve": {
+      "psalms": [
+        "66"
+      ],
+      "first": "Isaiah 4:2-6",
+      "second": "Acts 1:6-14"
+    },
+    "mp": {
+      "psalms": [
+        "118"
+      ],
+      "first": "Isaiah 28:9-16",
+      "second": "Ephesians 2:11-18"
+    },
+    "ep": {
+      "psalms": [
+        "62",
+        "121"
+      ],
+      "first": "Deuteronomy 32:1-4",
+      "second": "John 14:15-31"
+    }
+  },
+  "allSaints": {
+    "eve": {
+      "psalms": [
+        "97",
+        "112"
+      ],
+      "first": "Sirach 44:1-15",
+      "second": "Hebrews 11:32-40; Hebrews 12:1-2"
+    },
+    "mp": {
+      "psalms": [
+        "1",
+        "15"
+      ],
+      "first": "Wisdom 3:1-9",
+      "second": "Revelation 19:1-16"
+    },
+    "ep": {
+      "psalms": [
+        "148",
+        "150"
+      ],
+      "first": "Wisdom 5:1-5, 14-16",
+      "second": "Revelation 21:1-4, 22-27; Revelation 22:1-5"
+    }
+  },
+  "independenceDay": {
+    "mp": {
+      "psalms": [
+        "18:1-20"
+      ],
+      "first": "Isaiah 26:1-4, 7-8, 12",
+      "second": "John 8:31-36"
+    },
+    "ep": {
+      "psalms": [
+        "121",
+        "122"
+      ],
+      "first": "Deuteronomy 4:1-14",
+      "second": "Galatians 4:26-31; Galatians 5:1-1"
+    }
+  },
+  "thanksgivingDay": {
+    "mp": {
+      "psalms": [
+        "65"
+      ],
+      "first": "Deuteronomy 8:1-11, 17-20",
+      "second": "1 Thessalonians 5:12-23"
+    },
+    "ep": {
+      "psalms": [
+        "147"
+      ],
+      "first": "Isaiah 12",
+      "second": "Philippians 4:4-7"
+    }
+  }
+}

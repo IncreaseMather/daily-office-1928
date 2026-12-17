@@ -352,13 +352,15 @@ function handleH4(title) {
   } else if (t === 'WEEK OF TRINITY SUNDAY') {
     currentWeek = 'trinitySunday'; tableType = 'weekday7';
 
-  // PRE-ADVENT SUNDAYS → stored as trinity23-25
+  // PRE-ADVENT SUNDAYS → their own weeks. They must not share the trinity23/24
+  // keys, or they overwrite the real Trinity 23 and 24 lessons. The calendar
+  // counts back from Advent to choose them (see liturgicalCalendar.ts).
   } else if (t === '3RD SUNDAY BEFORE ADVENT') {
-    currentWeek = 'trinity23'; tableType = 'weekday7';
+    currentWeek = 'beforeAdvent3'; tableType = 'weekday7';
   } else if (t === '2ND SUNDAY BEFORE ADVENT') {
-    currentWeek = 'trinity24'; tableType = 'weekday7';
+    currentWeek = 'beforeAdvent2'; tableType = 'weekday7';
   } else if (t === 'SUNDAY NEXT BEFORE ADVENT') {
-    currentWeek = 'trinity25'; tableType = 'weekday7';
+    currentWeek = 'beforeAdvent1'; tableType = 'weekday7';
   } else {
     // Check Trinity N
     const m = t.match(/^TRINITY (\d+)$/);

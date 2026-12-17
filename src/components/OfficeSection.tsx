@@ -3,6 +3,25 @@ import { View, Text } from 'react-native';
 import { Typography } from '../theme';
 import { useTheme, useSettings } from '../context/SettingsContext';
 import { SignOfTheCross } from './SignOfTheCross';
+import { applySpelling } from '../utils/archaicSpelling';
+
+/**
+ * Returns a function that renders liturgical text in the spelling the user
+ * has chosen in Settings ("Use Archaic Spelling": Catholick, Apostolick, ...;
+ * otherwise the 1928 Catholic, Apostolic, ...).
+ */
+export function useLiturgicalSpelling(): (text: string) => string {
+  const { archaicSpelling } = useSettings();
+  return (text: string) => applySpelling(text, archaicSpelling);
+}
+
+/**
+ * The offices render each verse of a Bible lesson through BodyText as
+ * `${verse} ${text}`. Lessons are Bible translations, not prayer-book text,
+ * so their spelling is never altered. No prayer-book text begins with a
+ * number.
+ */
+const LESSON_VERSE = /^\d+[a-z]?\s/;
 
 /** Split text on [bracketed] segments and render them in italic. */
 function renderWithBrackets(
@@ -60,6 +79,10 @@ export function BodyText({
   crossBefore?: boolean;
 }) {
   const { colors, sizes, lineHeights } = useTheme();
+  const spell = useLiturgicalSpelling();
+  const isLesson = LESSON_VERSE.test(text);
+  const shown = isLesson ? text : spell(text);
+  const crossAt = crossAfter && !isLesson ? spell(crossAfter) : crossAfter;
   const bracketStyle = { fontFamily: Typography.serifItalic, color: colors.inkLight };
   return (
     <Text style={{
@@ -71,7 +94,7 @@ export function BodyText({
       paddingLeft: indent ? 22 : 0,
     }}>
       {crossBefore ? <SignOfTheCross /> : null}
-      {renderPrayerText(text, bracketStyle, crossAfter)}
+      {renderPrayerText(shown, bracketStyle, crossAt)}
     </Text>
   );
 }
@@ -81,6 +104,7 @@ const LABEL_WIDTH = 76;
 export function MinisterText({ text, indent, crossAfter }: { text: string; indent?: boolean; crossAfter?: string }) {
   const { colors, sizes, lineHeights } = useTheme();
   const { leadType } = useSettings();
+  const spell = useLiturgicalSpelling();
   const label = leadType === 'priest' ? 'Clergy' : 'Officiant';
   const bracketStyle = { fontFamily: Typography.serifItalic, color: colors.inkLight };
   return (
@@ -98,13 +122,14 @@ export function MinisterText({ text, indent, crossAfter }: { text: string; inden
         lineHeight: lineHeights.body,
         color: colors.ink,
         flex: 1,
-      }}>{renderPrayerText(text, bracketStyle, crossAfter)}</Text>
+      }}>{renderPrayerText(spell(text), bracketStyle, crossAfter ? spell(crossAfter) : crossAfter)}</Text>
     </View>
   );
 }
 
 export function PeopleText({ text, noIndent }: { text: string; noIndent?: boolean }) {
   const { colors, sizes, lineHeights } = useTheme();
+  const spell = useLiturgicalSpelling();
   const bracketStyle = { fontFamily: Typography.serifItalic, color: colors.inkLight };
   return (
     <View style={{ flexDirection: 'row', marginBottom: 4 }}>
@@ -121,13 +146,15 @@ export function PeopleText({ text, noIndent }: { text: string; noIndent?: boolea
         lineHeight: lineHeights.body,
         color: colors.ink,
         flex: 1,
-      }}>{renderWithBrackets(text, bracketStyle)}</Text>
+      }}>{renderWithBrackets(spell(text), bracketStyle)}</Text>
     </View>
   );
 }
 
 export function RubricText({ text, noMark }: { text: string; noMark?: boolean }) {
   const { colors, sizes, lineHeights } = useTheme();
+  const spell = useLiturgicalSpelling();
+  const shown = spell(text);
   return (
     <Text style={{
       fontFamily: Typography.serifItalic,
@@ -135,7 +162,7 @@ export function RubricText({ text, noMark }: { text: string; noMark?: boolean })
       lineHeight: lineHeights.rubric,
       color: colors.rubric,
       marginBottom: 10,
-    }}>{noMark ? text : '¶ ' + text}</Text>
+    }}>{noMark ? shown : '¶ ' + shown}</Text>
   );
 }
 

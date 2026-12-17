@@ -518,35 +518,36 @@ const psalmLectionary1928 = {
   "trinity24Saturday":  { morning: ["79"],            evening: ["65"] },
 
   // ============================================================
-  // SUNDAYS BEFORE ADVENT (used when Trinity season is long)
+  // SUNDAYS BEFORE ADVENT (the last Sunday always takes "next before Advent";
+  // the 3rd and 2nd are used only when there are 27 or 26 Sundays after Trinity)
   // ============================================================
 
-  // 3rd Sunday Before Advent (= 25th Sunday after Trinity)
-  "trinity25Sunday":    { morning: ["15", "85"],      evening: ["21", "22:23-31"] },
-  "trinity25Monday":    { morning: ["81"],            evening: ["90"] },
-  "trinity25Tuesday":   { morning: ["82", "101"],     evening: ["91"] },
-  "trinity25Wednesday": { morning: ["86"],            evening: ["92"] },
-  "trinity25Thursday":  { morning: ["94"],            evening: ["103"] },
-  "trinity25Friday":    { morning: ["88"],            evening: ["102"] },
-  "trinity25Saturday":  { morning: ["104"],           evening: ["145"] },
+  // 3rd Sunday Before Advent
+  "beforeAdvent3Sunday":    { morning: ["15", "85"],      evening: ["21", "22:23-31"] },
+  "beforeAdvent3Monday":    { morning: ["81"],            evening: ["90"] },
+  "beforeAdvent3Tuesday":   { morning: ["82", "101"],     evening: ["91"] },
+  "beforeAdvent3Wednesday": { morning: ["86"],            evening: ["92"] },
+  "beforeAdvent3Thursday":  { morning: ["94"],            evening: ["103"] },
+  "beforeAdvent3Friday":    { morning: ["88"],            evening: ["102"] },
+  "beforeAdvent3Saturday":  { morning: ["104"],           evening: ["145"] },
 
-  // 2nd Sunday Before Advent (= 26th Sunday after Trinity)
-  "trinity26Sunday":    { morning: ["75", "138"],     evening: ["9"] },
-  "trinity26Monday":    { morning: ["105"],           evening: ["107:1-16"] },
-  "trinity26Tuesday":   { morning: ["106"],           evening: ["111", "112"] },
-  "trinity26Wednesday": { morning: ["113", "114"],    evening: ["118"] },
-  "trinity26Thursday":  { morning: ["115"],           evening: ["121", "122"] },
-  "trinity26Friday":    { morning: ["116", "117"],    evening: ["125", "126", "127"] },
-  "trinity26Saturday":  { morning: ["120", "123"],    evening: ["99", "100"] },
+  // 2nd Sunday Before Advent
+  "beforeAdvent2Sunday":    { morning: ["75", "138"],     evening: ["9"] },
+  "beforeAdvent2Monday":    { morning: ["105"],           evening: ["107:1-16"] },
+  "beforeAdvent2Tuesday":   { morning: ["106"],           evening: ["111", "112"] },
+  "beforeAdvent2Wednesday": { morning: ["113", "114"],    evening: ["118"] },
+  "beforeAdvent2Thursday":  { morning: ["115"],           evening: ["121", "122"] },
+  "beforeAdvent2Friday":    { morning: ["116", "117"],    evening: ["125", "126", "127"] },
+  "beforeAdvent2Saturday":  { morning: ["120", "123"],    evening: ["99", "100"] },
 
-  // Sunday Next Before Advent (= 27th Sunday after Trinity)
-  "trinity27Sunday":    { morning: ["39"],            evening: ["90"] },
-  "trinity27Monday":    { morning: ["124", "128"],    evening: ["131", "133", "134"] },
-  "trinity27Tuesday":   { morning: ["129", "130"],    evening: ["132"] },
-  "trinity27Wednesday": { morning: ["136"],           evening: ["139"] },
-  "trinity27Thursday":  { morning: ["137:1-6", "138"], evening: ["140", "141:1-4"] },
-  "trinity27Friday":    { morning: ["142", "143"],    evening: ["144"] },
-  "trinity27Saturday":  { morning: ["146", "149"],    evening: ["148", "150"] },
+  // Sunday Next Before Advent
+  "beforeAdvent1Sunday":    { morning: ["39"],            evening: ["90"] },
+  "beforeAdvent1Monday":    { morning: ["124", "128"],    evening: ["131", "133", "134"] },
+  "beforeAdvent1Tuesday":   { morning: ["129", "130"],    evening: ["132"] },
+  "beforeAdvent1Wednesday": { morning: ["136"],           evening: ["139"] },
+  "beforeAdvent1Thursday":  { morning: ["137:1-6", "138"], evening: ["140", "141:1-4"] },
+  "beforeAdvent1Friday":    { morning: ["142", "143"],    evening: ["144"] },
+  "beforeAdvent1Saturday":  { morning: ["146", "149"],    evening: ["148", "150"] },
 
 };
 

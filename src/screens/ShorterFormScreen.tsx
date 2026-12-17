@@ -6,13 +6,13 @@ import { useSettings, useTheme } from '../context/SettingsContext';
 import { formatLiturgicalDate, formatShortDate } from '../utils/dateHelpers';
 import { useSelectedDate } from '../context/SelectedDateContext';
 import { CalendarPicker } from '../components/CalendarPicker';
-import { getLiturgicalSeason, showGloriaPatri, getSeasonDisplayLabel, getProperCollectKeys, showLentDailyCollect, getFeastDay, getAppointedPsalmsKey, getSundayDisplayName } from '../utils/liturgicalCalendar';
+import { getLiturgicalSeason, showGloriaPatri, getSeasonDisplayLabel, getCollectsOfTheDay, getFeastDay, getAppointedPsalmsKey, getSundayDisplayName } from '../utils/liturgicalCalendar';
 import { Section, SectionHeading, BodyText, RubricText, Divider } from '../components/OfficeSection';
 import { PsalmView } from '../components/PsalmView';
 import { resolveAppointedPsalm } from '../utils/psalmLookup';
 import { getCatholicAdditions } from '../utils/catholicFeasts';
+import { getAppointedReadings } from '../utils/readings';
 import collectsData from '../data/collects.json';
-import appointedPsalmsData from '../data/appointedPsalms.json';
 
 const LORDS_PRAYER =
   'Our Father, who art in heaven, Hallowed be thy Name. Thy kingdom come. Thy will be done, On earth as it is in heaven. ' +
@@ -49,7 +49,8 @@ function AppointedPsalms({ type, date }: { type: 'morning' | 'evening'; date: Da
   const { colors, sizes, lineHeights } = useTheme();
   const gloriaInSeason = showGloriaPatri(getLiturgicalSeason(date));
   const appointedKey = getAppointedPsalmsKey(date);
-  const appointedRefs: string[] = (appointedPsalmsData as any)[appointedKey]?.[type] ?? [];
+  const readings = getAppointedReadings(date, type);
+  const appointedRefs: string[] = readings.psalms;
   const psalms = appointedRefs
     .map((ref) => ({ ref, entry: resolveAppointedPsalm(ref) }))
     .filter((row): row is { ref: string; entry: NonNullable<ReturnType<typeof resolveAppointedPsalm>> } => row.entry !== null);
@@ -58,6 +59,7 @@ function AppointedPsalms({ type, date }: { type: 'morning' | 'evening'; date: Da
     <>
       <Section title="The Psalms">
         <RubricText text="Then shall follow the Psalms in order as they are appointed." />
+        {readings.properNote ? <RubricText noMark text={readings.properNote} /> : null}
         {psalms.length > 0 ? (
           <>
             <RubricText noMark text={'Psalms ' + appointedRefs.join(', ')} />
@@ -100,14 +102,14 @@ export function ShorterFormScreen({ type }: { type: 'morning' | 'evening' }) {
   const sundayName = getSundayDisplayName(today);
 
   const proper = (collectsData as any).proper;
-  const properCollectKeys = getProperCollectKeys(today);
-  const properCollectTexts: string[] = properCollectKeys.map(k => proper[k]).filter(Boolean);
-  const appendLentCollect = showLentDailyCollect(today);
+  const properCollects = getCollectsOfTheDay(today)
+    .map(e => ({ text: proper[e.key] as string | undefined, rubric: e.rubric }))
+    .filter((c): c is { text: string; rubric: string | undefined } => Boolean(c.text));
   const catholic = catholicFeasts
     ? getCatholicAdditions(
         today,
         feastDay?.name ?? null,
-        appendLentCollect ? [...properCollectTexts, proper.ashWednesday] : properCollectTexts,
+        properCollects.map(c => c.text),
       )
     : { names: [] as string[], collects: [] as string[] };
   const headingNames = [
@@ -160,22 +162,16 @@ export function ShorterFormScreen({ type }: { type: 'morning' | 'evening' }) {
       <Divider />
 
       <Section title="The Collect of the Day">
-        {properCollectTexts.length > 0 ? (
-          properCollectTexts.map((text, i) => (
+        {properCollects.length > 0 ? (
+          properCollects.map((c, i) => (
             <React.Fragment key={i}>
               {i > 0 && <View style={{ height: 10 }} />}
-              <BodyText text={text} />
+              {c.rubric ? <RubricText text={c.rubric} /> : null}
+              <BodyText text={c.text} />
             </React.Fragment>
           ))
         ) : (
           <RubricText noMark text="[Proper Collect — to be added]" />
-        )}
-        {appendLentCollect && (
-          <>
-            <View style={{ height: 10 }} />
-            <RubricText text="This Collect is to be said every day in Lent, after the Collect appointed for the day, until Palm Sunday." />
-            <BodyText text={proper.ashWednesday} />
-          </>
         )}
         {catholic.collects.map((text, i) => (
           <React.Fragment key={`cath-${i}`}>

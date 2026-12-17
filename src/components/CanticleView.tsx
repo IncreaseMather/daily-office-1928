@@ -2,7 +2,7 @@ import React from 'react';
 import { View, Text } from 'react-native';
 import { Typography } from '../theme';
 import { useTheme } from '../context/SettingsContext';
-import { RubricText, Divider } from './OfficeSection';
+import { RubricText, Divider, useLiturgicalSpelling } from './OfficeSection';
 import { CanticlePlayButton } from './CanticlePlayButton';
 import { hasCanticleAudio } from '../audio/canticleAudio';
 import canticlesData from '../data/canticles.json';
@@ -45,6 +45,7 @@ export function CanticleView({
   showGloria?: boolean;
 }) {
   const { colors, sizes, lineHeights } = useTheme();
+  const spell = useLiturgicalSpelling();
   const audio = hasCanticleAudio(canticle.id);
   return (
     <View>
@@ -74,7 +75,7 @@ export function CanticleView({
           lineHeight: lineHeights.body,
           color: colors.ink,
           marginBottom: 5,
-        }}>{verse}</Text>
+        }}>{spell(verse)}</Text>
       ))}
       {canticle.gloria && showGloria ? (
         <Text style={{
@@ -83,7 +84,7 @@ export function CanticleView({
           lineHeight: lineHeights.body,
           color: colors.ink,
           marginTop: 6,
-        }}>{(canticlesData as any).gloria}</Text>
+        }}>{spell((canticlesData as any).gloria)}</Text>
       ) : null}
       <Divider />
     </View>

@@ -1,0 +1,126 @@
+import lectionaryData from '../data/lectionary.json';
+import appointedPsalmsData from '../data/appointedPsalms.json';
+import holyDayPropersData from '../data/holyDayPropers.json';
+import {
+  daysFromEaster, getAppointedPsalmsKey, getFeastDay, getLiturgicalSeason,
+  getObservedHolyDay, isPrivilegedDay, type ProperCollectKey,
+} from './liturgicalCalendar';
+
+export type Office = 'morning' | 'evening';
+
+export interface AppointedReadings {
+  psalms: string[];
+  first: string | null;
+  second: string | null;
+  /** Set when proper psalms and lessons replace the regular ones, e.g. "…proper to Saint Andrew". */
+  properNote: string | null;
+}
+
+interface ProperOffice { psalms: string[]; first: string; second: string }
+type AlternativeCondition =
+  | 'afterSeptuagesima' | 'afterEaster' | 'trinity1Week'
+  | 'beforeTrinity3' | 'afterTrinity3' | 'trinitySundayWeek';
+interface Alternative {
+  office: 'eve' | 'mp' | 'ep';
+  lesson: 'first' | 'second';
+  ref: string;
+  when: AlternativeCondition;
+}
+interface HolyDayPropers {
+  eve?: ProperOffice;
+  mp: ProperOffice;
+  ep: ProperOffice;
+  alternatives?: Alternative[];
+}
+
+const HOLY_DAY_PROPERS = holyDayPropersData as Record<string, HolyDayPropers>;
+
+/**
+ * The footnotes to the table of lessons for the Fixed Holy Days, which give a
+ * different lesson when the regular table would read the same passage in that
+ * part of the year. Evaluated on the date the office is said.
+ */
+function conditionHolds(when: AlternativeCondition, date: Date): boolean {
+  const dfe = daysFromEaster(date);
+  switch (when) {
+    case 'afterSeptuagesima': return dfe >= -63;              // Septuagesima onward
+    case 'afterEaster':       return dfe >= 1;
+    case 'trinity1Week':      return dfe >= 63 && dfe <= 69;  // week of Trinity I
+    case 'beforeTrinity3':    return dfe < 70;
+    case 'afterTrinity3':     return dfe >= 70;
+    case 'trinitySundayWeek': return dfe >= 56 && dfe <= 62;  // the week after Trinity Sunday
+  }
+}
+
+function properFor(propers: HolyDayPropers, which: 'eve' | 'mp' | 'ep', date: Date): ProperOffice | null {
+  const base = propers[which];
+  if (!base) return null;
+  const result = { ...base };
+  for (const alt of propers.alternatives ?? []) {
+    if (alt.office === which && conditionHolds(alt.when, date)) result[alt.lesson] = alt.ref;
+  }
+  return result;
+}
+
+/**
+ * The holy day whose own psalms and lessons are read on this date. On the
+ * Sundays in Advent and Lent the Sunday's lessons are kept (the holy-day
+ * collect is still said).
+ */
+function holyDayWithLessons(date: Date): { key: ProperCollectKey; propers: HolyDayPropers } | null {
+  const holy = getObservedHolyDay(date);
+  if (!holy) return null;
+  const propers = HOLY_DAY_PROPERS[holy.key];
+  if (!propers) return null;
+  if (date.getDay() === 0) {
+    const season = getLiturgicalSeason(date);
+    if (season === 'Advent' || season === 'Lent') return null;
+  }
+  return { key: holy.key, propers };
+}
+
+function feastName(date: Date): string {
+  return (getFeastDay(date)?.name ?? '').replace(/ \(transferred\)$/, '');
+}
+
+/**
+ * The psalms and lessons for Morning or Evening Prayer on the given date.
+ *
+ * The regular table (by season and week) is used unless:
+ *  - a holy day is kept with its own psalms and lessons (Psalms and Lessons
+ *    for the Fixed Holy Days, or for Independence Day and Thanksgiving Day); or
+ *  - at Evening Prayer, tomorrow is such a holy day with lessons for its Eve,
+ *    and today is not a Sunday, a privileged day or a holy day itself.
+ */
+export function getAppointedReadings(date: Date, office: Office): AppointedReadings {
+  const key = getAppointedPsalmsKey(date);
+  const lessons = (lectionaryData as any)[key]?.[office === 'morning' ? 'mp' : 'ep'];
+  const regular: AppointedReadings = {
+    psalms: (appointedPsalmsData as any)[key]?.[office] ?? [],
+    first: lessons?.first ?? null,
+    second: lessons?.second ?? null,
+    properNote: null,
+  };
+
+  const today = holyDayWithLessons(date);
+  if (today) {
+    const p = properFor(today.propers, office === 'morning' ? 'mp' : 'ep', date);
+    if (p) {
+      return { ...p, properNote: `The Psalms and Lessons proper to ${feastName(date)}.` };
+    }
+  }
+
+  if (office === 'evening') {
+    const tomorrowDate = new Date(date.getFullYear(), date.getMonth(), date.getDate() + 1);
+    const tomorrow = holyDayWithLessons(tomorrowDate);
+    const todayIsFree = date.getDay() !== 0 && !isPrivilegedDay(date) && !getObservedHolyDay(date);
+    if (tomorrow?.propers.eve && todayIsFree) {
+      const p = properFor(tomorrow.propers, 'eve', date);
+      if (p) {
+        return { ...p, properNote: `The Psalms and Lessons for the Eve of ${feastName(tomorrowDate)}.` };
+      }
+    }
+  }
+
+  return regular;
+}
