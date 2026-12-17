@@ -5,6 +5,7 @@ export interface PsalmTextEntry {
   title: string;
   subtitle?: string;
   text: string;
+  sections?: { verse: number; heading: string }[];
 }
 
 const psalmTextMap: Record<string, PsalmTextEntry> = (() => {
